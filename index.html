@@ -184,7 +184,104 @@
 </section>
 
 <section class="panel" data-panel="partner"><div class="wrap empty"><!-- ISI: Partner --></div></section>
-<section class="panel" data-panel="oprec"><div class="wrap empty"><!-- ISI: Oprec (form -> Apps Script + Google Sheets, tahap berikutnya) --></div></section>
+<!-- ===== OPEN RECRUITMENT ===== -->
+<section class="panel oprec" data-panel="oprec" aria-labelledby="oprec-title">
+  <div class="oprec-banner" role="region" aria-label="Mobil dan capaian Apatte62" aria-roledescription="karusel">
+    <div class="wrap">
+      <p class="oprec-team">Apatte62 Brawijaya</p>
+      <h1 class="h-display" id="oprec-title">Open <em>Recruitment</em></h1>
+      <div class="oprec-slides">
+        <figure class="oprec-slide" aria-hidden="false">
+          <img src="assets/car-home-2.png" alt="" class="oprec-car oprec-car--proto" draggable="false">
+          <figcaption class="oprec-caption">
+            <span>Nogososro <small>Prototype Diesel</small></span>
+            <span class="oprec-result">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v2a5 5 0 0 0 4 5m10-7h4v2a5 5 0 0 1-4 5m-5 3v5m-4 1h8"/></svg>
+              652.91 km/L
+            </span>
+          </figcaption>
+        </figure>
+        <figure class="oprec-slide" aria-hidden="true">
+          <img src="assets/car-home-1.png" alt="" class="oprec-car oprec-car--urban" draggable="false">
+          <figcaption class="oprec-caption">
+            <span>Marsela EV <small>Urban Electric</small></span>
+            <span class="oprec-result">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v2a5 5 0 0 0 4 5m10-7h4v2a5 5 0 0 1-4 5m-5 3v5m-4 1h8"/></svg>
+              257.69 km/kWh
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="oprec-controls">
+        <button type="button" aria-label="Tampilkan Nogososro" aria-pressed="true"></button>
+        <button type="button" aria-label="Tampilkan Marsela EV" aria-pressed="false"></button>
+        <button type="button" class="oprec-play" aria-label="Jeda pergantian gambar">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4v12m6-12v12"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <form class="wrap oprec-form" id="oprec-form" method="post" enctype="multipart/form-data" data-upload="">
+    <div class="oprec-fields">
+      <h2><span>01</span> Data diri</h2>
+      <label>Nama lengkap
+        <input name="fullName" autocomplete="name" required maxlength="120" pattern=".*\S.*" placeholder="Masukkan nama lengkap">
+      </label>
+      <label>Nomor Induk Mahasiswa (NIM)
+        <input name="nim" inputmode="numeric" required maxlength="30" pattern="[0-9]+" title="Gunakan angka saja" placeholder="Masukkan NIM">
+      </label>
+      <label>Email
+        <input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="nama@student.ub.ac.id">
+      </label>
+    </div>
+    <div class="oprec-files">
+      <div class="oprec-files__head">
+        <h2><span>02</span> Unggah berkas</h2>
+        <output id="oprec-count" for="oprec-picker">0 / 5 berkas</output>
+      </div>
+      <label class="oprec-drop">
+        <input type="file" id="oprec-picker" accept=".pdf,.jpg,.jpeg,.png" multiple aria-label="Pilih berkas pendaftaran" aria-describedby="oprec-limits oprec-error">
+        <svg class="oprec-cloud" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M14 36h-1a10 10 0 0 1-1.6-19.9 13 13 0 0 1 25.3 2A9 9 0 0 1 36 36h-2"/>
+          <path d="M24 41V20m-8 8 8-8 8 8"/>
+        </svg>
+        <strong>Seret dan lepas berkas di sini</strong>
+        <span id="oprec-limits">PDF, JPG, atau PNG · Maks. 5 MB per berkas</span>
+        <span class="oprec-browse">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Pilih berkas
+        </span>
+      </label>
+      <p class="oprec-error" id="oprec-error" role="alert"></p>
+      <ul id="oprec-list" aria-label="Berkas yang dipilih"></ul>
+    </div>
+    <div class="oprec-actions">
+      <p><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>
+        Periksa kembali data dan berkasmu sebelum dikirim.</p>
+      <button type="submit" class="btn btn--slant">Tinjau pendaftaran
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </form>
+
+  <dialog class="oprec-review" aria-labelledby="oprec-review-title">
+    <h2 id="oprec-review-title">Tinjau pendaftaran</h2>
+    <div id="oprec-summary">
+      <dl>
+        <dt>Nama lengkap</dt><dd></dd>
+        <dt>NIM</dt><dd></dd>
+        <dt>Email</dt><dd></dd>
+      </dl>
+      <ul></ul>
+    </div>
+    <p id="oprec-status" role="status"></p>
+    <div class="oprec-review__buttons">
+      <button type="button" class="oprec-back">Kembali</button>
+      <button type="button" class="btn" id="oprec-send">Kirim pendaftaran</button>
+    </div>
+  </dialog>
+</section>
 <section class="panel" data-panel="contact"><div class="wrap empty"><!-- ISI: Contact --></div></section>
 
 </main>
@@ -244,5 +341,6 @@
 </footer>
 
 <script src="main.js"></script>
+<script src="oprec.js"></script>
 </body>
 </html>
