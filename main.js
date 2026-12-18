@@ -164,4 +164,39 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleLock(c); }
     });
   });
+  /* ---------- 3f. Testimoni mobile: auto-scroll ke samping, pause saat disentuh, lanjut setelah idle ---------- */
+  (function () {
+    var row = document.getElementById('say');
+    if (!row) return;
+    var mq = window.matchMedia('(max-width:768px)');
+    var reduce = window.matchMedia('(prefers-reduced-motion:reduce)');
+    var INTERVAL = 4500, IDLE = 5000;
+    var timer = null, idleT = null;
+
+    function step() {
+      var w = row.clientWidth, n = row.children.length;
+      if (!w || !n) return;                       // panel home sedang tersembunyi
+      var i = Math.round(row.scrollLeft / w);
+      row.scrollTo({ left: ((i + 1) % n) * w, behavior: 'smooth' });
+    }
+    function stop() { clearInterval(timer); timer = null; }
+    function start() {
+      stop();
+      if (!mq.matches || reduce.matches) return;
+      timer = setInterval(step, INTERVAL);
+    }
+    function pause() { stop(); clearTimeout(idleT); }
+    function resumeLater() { clearTimeout(idleT); idleT = setTimeout(start, IDLE); }
+
+    ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(function (ev) {
+      row.addEventListener(ev, pause, { passive: true });
+    });
+    ['touchend', 'pointerup', 'pointercancel', 'touchcancel'].forEach(function (ev) {
+      row.addEventListener(ev, resumeLater, { passive: true });
+    });
+    // scroll manual / momentum swipe saat auto-scroll mati -> jadwalkan lanjut setelah idle
+    row.addEventListener('scroll', function () { if (!timer) resumeLater(); }, { passive: true });
+    if (mq.addEventListener) mq.addEventListener('change', function () { pause(); start(); });
+    start();
+  })();
 })();
