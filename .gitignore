@@ -1,0 +1,13 @@
+# OS & editor junk
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+*.log
+.vscode/
+
+# Dependencies & local notes
+node_modules/
+.env
+secrets.txt
+*.bak

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apatte62 Brawijaya</title>
+<meta name="theme-color" content="#09090b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-loading">
+
+<!-- 1. LOADING SCREEN -->
+<div id="loader" aria-hidden="true">
+  <video id="loader-video" muted autoplay playsinline preload="auto">
+    <source src="assets/loader-apatte.webm" type="video/webm">
+  </video>
+</div>
+
+<!-- 2. NAVBAR -->
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="#home" data-go="home">
+      <img src="assets/logo-apatte.png" alt="" class="brand__logo" width="36" height="36">
+      <span class="brand__name">APATTE62 BRAWIJAYA</span>
+    </a>
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
+    <nav id="mainnav" class="mainnav" aria-label="Navigasi utama">
+      <a href="#home" data-tab="home">Home</a>
+      <div class="nav-item">
+        <a href="#about" data-tab="about" class="nav-trigger" aria-haspopup="true" aria-expanded="false">About Us <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
+        <div class="dropdown">
+          <a href="#about/team" data-go="about/team" data-parent="about" data-sub="team">Our Team</a>
+          <a href="#about/car" data-go="about/car" data-parent="about" data-sub="car">Our Car</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#activities" data-tab="activities" class="nav-trigger" aria-haspopup="true" aria-expanded="false">Activities <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
+        <div class="dropdown">
+          <a href="#activities/competition" data-go="activities/competition" data-parent="activities" data-sub="competition">Competition</a>
+          <a href="#activities/external" data-go="activities/external" data-parent="activities" data-sub="external">External &amp; Internal</a>
+        </div>
+      </div>
+      <a href="#partner" data-tab="partner">Partner</a>
+      <a href="#oprec" data-tab="oprec">Oprec</a>
+      <a href="#contact" data-tab="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== HOME ===== -->
+<section class="panel" id="panel-home" data-panel="home">
+
+  <!-- a) Hero -->
+  <div class="hero">
+    <img src="assets/hero-header.png" alt="Tim Apatte62 Brawijaya" class="hero__img">
+  </div>
+
+  <!-- b) Welcome -->
+  <div class="welcome">
+    <div class="wrap wrap--narrow">
+      <h1 class="h-display">Welcome to <em>Apatte62 Brawijaya</em></h1>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam quis nostrud.</p>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+    </div>
+  </div>
+
+  <!-- c) Apatte62 Main Research -->
+  <div class="garage-sec">
+    <div class="wrap">
+      <h2 class="h-display h-display--md"><span class="r">APATTE62</span> MAIN RESEARCH</h2>
+    </div>
+    <div class="garage" id="garage">
+      <div class="garage__view">
+        <div class="garage__bg" aria-hidden="true"></div>
+        <div class="garage__stage">
+          <div class="tag tag--1" data-unit="marsela"><b>MARSELA EV</b></div>
+          <div class="tag tag--2" data-unit="nogososro"><b>NOGOSOSRO</b></div>
+          <figure class="car car--1" data-unit="marsela" tabindex="0" role="button" aria-pressed="false" aria-label="MARSELA EV, Urban Electric">
+            <img src="assets/car-home-1.png" alt="">
+          </figure>
+          <figure class="car car--2" data-unit="nogososro" tabindex="0" role="button" aria-pressed="false" aria-label="NOGOSOSRO, Prototype Diesel">
+            <img src="assets/car-home-2.png" alt="">
+          </figure>
+        </div>
+      </div>
+
+      <aside class="machine" data-for="marsela" hidden>
+        <h3 class="machine__name">MARSELA EV</h3>
+        <p class="machine__cat">Urban Electric</p>
+        <p class="machine__idx">Best Result</p>
+        <p class="machine__num">257.69<small>km/kWh</small></p>
+        <p class="machine__idx">Research Highlights</p>
+        <ul class="machine__list">
+          <li>Response Throttle Control</li>
+          <li>Wheelset Weight Optimization</li>
+          <li>High Accuracy Telemetry System</li>
+        </ul>
+        <button type="button" class="machine__close" data-close>Close / Reset</button>
+      </aside>
+
+      <aside class="machine" data-for="nogososro" hidden>
+        <h3 class="machine__name">NOGOSOSRO</h3>
+        <p class="machine__cat">Prototype Diesel</p>
+        <p class="machine__idx">Best Result</p>
+        <p class="machine__num">652.91<small>km/L</small></p>
+        <p class="machine__idx">Research Highlights</p>
+        <ul class="machine__list">
+          <li>Lightweight Chassis Base</li>
+          <li>Stationary Shaft and Clutch System</li>
+          <li>Engine Stroke and Compression Optimization</li>
+        </ul>
+        <button type="button" class="machine__close" data-close>Close / Reset</button>
+      </aside>
+
+      <div class="garage__cta"><a href="#about/car" data-go="about/car" class="btn btn--slant">To the Garage</a></div>
+    </div>
+  </div>
+
+  <!-- d) Achievements -->
+  <div class="ach">
+    <div class="wrap">
+      <h2 class="h-display h-display--md">Our Latest <em>Achievements</em></h2>
+      <div class="ach__grid">
+        <article class="ach__card ach__card--big">
+          <img src="assets/ach-1.png" alt="">
+          <div class="ach__txt"><h3>Lorem Ipsum</h3><p>Kategori Lorem Ipsum</p><small>Lokasi Lorem, Ipsum</small></div>
+        </article>
+        <article class="ach__card">
+          <img src="assets/ach-2.png" alt="">
+          <div class="ach__txt"><h3>Lorem Ipsum</h3><p>Kategori Lorem Ipsum</p><small>Lokasi Lorem, Ipsum</small></div>
+        </article>
+        <article class="ach__card">
+          <img src="assets/ach-3.png" alt="">
+          <div class="ach__txt"><h3>Lorem Ipsum</h3><p>Kategori Lorem Ipsum</p><small>Lokasi Lorem, Ipsum</small></div>
+        </article>
+      </div>
+      <div class="ach__cta"><a href="#activities/competition" data-go="activities/competition" class="btn btn--white btn--slant">Explore All Achievements</a></div>
+    </div>
+  </div>
+
+  <!-- e) Testimonials -->
+  <div class="say">
+    <div class="wrap">
+      <h2 class="h-display h-display--md">What They Say <em>About Us</em></h2>
+      <div class="say__row" id="say">
+        <article class="say__card" tabindex="0">
+          <img src="assets/quote-1.png" alt="">
+          <div class="say__txt"><p><strong>I have to say, seeing the Apatte62 team's hydrogen-powered vehicle up close is truly impressive.</strong> The way they've focused on efficiency and aerodynamics is something that really stands out. It's the first time I've seen a design like this, and it opens up exciting possibilities for the future. I'm looking forward to exploring how we can collaborate, especially as hydrogen technology continues to evolve and shape the energy and transportation industries.</p><cite>Bas Van den Dool<span>Business Development Manager - Brunel</span></cite></div>
+        </article>
+        <article class="say__card" tabindex="0">
+          <img src="assets/quote-2.png" alt="">
+          <div class="say__txt"><p><strong>Ut enim ad minim veniam quis nostrud.</strong> Exercitation ullamco laboris nisi ut aliquip ex ea commodo.</p><cite>Nama Lorem<span>Jabatan Ipsum</span></cite></div>
+        </article>
+        <article class="say__card" tabindex="0">
+          <img src="assets/quote-3.png" alt="">
+          <div class="say__txt"><p><strong>Duis aute irure dolor in reprehenderit.</strong> Voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><cite>Nama Lorem<span>Jabatan Ipsum</span></cite></div>
+        </article>
+        <article class="say__card" tabindex="0">
+          <img src="assets/quote-4.png" alt="">
+          <div class="say__txt"><p><strong>Excepteur sint occaecat cupidatat.</strong> Non proident sunt in culpa qui officia deserunt mollit anim.</p><cite>Nama Lorem<span>Jabatan Ipsum</span></cite></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT US ===== -->
+<section class="panel" data-panel="about">
+  <div class="sub" data-parent="about" data-subpanel="team"><div class="wrap empty"><!-- ISI: Our Team --></div></div>
+  <div class="sub" data-parent="about" data-subpanel="car"><div class="wrap empty"><!-- ISI: Our Car --></div></div>
+</section>
+
+<!-- ===== ACTIVITIES ===== -->
+<section class="panel" data-panel="activities">
+  <div class="sub" data-parent="activities" data-subpanel="competition"><div class="wrap empty"><!-- ISI: Competition --></div></div>
+  <div class="sub" data-parent="activities" data-subpanel="external"><div class="wrap empty"><!-- ISI: External & Internal --></div></div>
+</section>
+
+<section class="panel" data-panel="partner"><div class="wrap empty"><!-- ISI: Partner --></div></section>
+<section class="panel" data-panel="oprec"><div class="wrap empty"><!-- ISI: Oprec (form -> Apps Script + Google Sheets, tahap berikutnya) --></div></section>
+<section class="panel" data-panel="contact"><div class="wrap empty"><!-- ISI: Contact --></div></section>
+
+</main>
+
+<script src="main.js"></script>
+</body>
+</html>
