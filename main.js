@@ -40,7 +40,6 @@
   var items = document.querySelectorAll('.nav-item');
   var nav = document.getElementById('mainnav');
   var burger = document.getElementById('burger');
-  var pendingOpen = null;
 
   function setOpen(item, open) {
     item.classList.toggle('is-open', open);
@@ -71,13 +70,8 @@
       a.classList.toggle('is-active', a.dataset.parent === s.tab && a.dataset.sub === s.sub);
     });
     closeDropdowns();
-    if (pendingOpen) {                 // tab dropdown baru diklik: biarkan terbuka (menu mobile juga)
-      setOpen(pendingOpen, true);
-      pendingOpen = null;
-    } else {
-      nav.classList.remove('is-open');
-      burger.setAttribute('aria-expanded', 'false');
-    }
+    nav.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
     window.scrollTo(0, 0);
   }
 
@@ -86,15 +80,16 @@
     if (location.hash === target) render(); else location.hash = target;
   }
 
-  // Tab ber-dropdown: klik = buka/tutup; bila tab belum aktif, pindah dulu ke tab itu
+  // Tab ber-dropdown: klik hanya membuka/menutup popover sub-tab (tidak pindah halaman).
+  // Navigasi baru terjadi saat salah satu sub-tab dipilih.
   items.forEach(function (item) {
     var t = item.querySelector('.nav-trigger');
     t.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
-      if (item.classList.contains('is-open')) { setOpen(item, false); return; }
-      if (parse().tab !== t.dataset.tab) { pendingOpen = item; go(t.dataset.tab); }
-      else { closeDropdowns(item); setOpen(item, true); }
+      var willOpen = !item.classList.contains('is-open');
+      closeDropdowns(item);
+      setOpen(item, willOpen);
     });
   });
 
