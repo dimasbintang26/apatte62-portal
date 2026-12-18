@@ -17,7 +17,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--red2);outline-offset:3px}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
 .wrap--narrow{width:min(760px,100% - 40px);text-align:center}
-.empty{min-height:60vh;padding-block:48px}
 
 /* ---------- Loader ---------- */
 #loader{position:fixed;inset:0;z-index:100;background:#fff;display:grid;place-items:center;transition:opacity .7s ease,visibility .7s}
@@ -151,15 +150,20 @@ body.is-loading{overflow:hidden}
 .ach{background:linear-gradient(180deg,#c81e1e,#9f1212);padding:clamp(48px,7vw,88px) 0 48px}
 .ach .h-display{text-align:left}
 .ach .h-display em{color:#fff}
-.ach__grid{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:260px 260px;gap:14px}
-.ach__card{position:relative;overflow:hidden;background:#3a0b0b;border-top:3px solid #fff;border-radius:2px}
-.ach__card--big{grid-row:span 2}
-.ach__card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ach__card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent 55%)}
-.ach__txt{position:absolute;left:18px;bottom:16px;right:18px;z-index:2}
-.ach__txt h3{margin:0;font:800 clamp(24px,3vw,34px)/1 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
-.ach__txt p{margin:4px 0 2px;font-weight:600;font-size:14px}
-.ach__txt small{font-size:12px;opacity:.85}
+.ach__grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;margin-top:32px}
+.ach__card,.vehicle-art,.activity-feature,.contact-lab{position:relative;isolation:isolate;overflow:hidden;background:
+  radial-gradient(circle at 1px 1px,#ffffff12 1px,transparent 1.2px) 0 0/14px 14px,
+  radial-gradient(ellipse at 78% 30%,#791419,transparent 70%),#110d10}
+.ach__card{padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;border-top:3px solid #fff}
+.ach__card small,.profile article>span,.vehicle-art span,.activity-feature span,.contact-layout span{
+  text-transform:uppercase;font:500 12px/1.5 var(--f-mono);letter-spacing:.09em}
+.ach__card>div:last-child{min-height:90px}
+.ach__card img{width:100%;height:clamp(135px,14vw,180px);object-fit:contain;transform:scale(1.12)}
+.ach__card:nth-child(2) img{transform:translateY(-11%) scale(1.34)}
+.ach__record{transform:skew(-9deg);font:800 clamp(78px,9vw,128px)/1 var(--f-display);letter-spacing:-.04em}
+.ach__record span{display:block;font-size:30px;letter-spacing:0;color:#ff7979}
+.ach__card h3{margin:0;font:800 clamp(24px,2.2vw,32px)/1 var(--f-display);text-transform:uppercase}
+.ach__card p{margin:8px 0 0;font-size:14px;color:#d6c8cc}
 .ach__cta{display:flex;justify-content:flex-end;margin-top:28px}
 
 /* ---------- e) Testimonials (hover + klik untuk kunci) ---------- */
@@ -263,6 +267,7 @@ body.is-loading{overflow:hidden}
 .oprec .btn:focus-visible{outline:0;box-shadow:inset 0 0 0 3px white}
 .oprec-review{background:#101013;color:var(--text);width:min(480px,94vw);border:1px solid #333338;border-radius:10px;padding:26px}
 .oprec-review::backdrop{background:#000b}
+#oprec-status{overflow-wrap:anywhere}
 .oprec-review [hidden]{display:none}
 .oprec-review dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:14px}
 .oprec-review dt{color:var(--muted)}
@@ -307,6 +312,98 @@ body.is-loading{overflow:hidden}
   .oprec-controls [aria-pressed]{width:24px}
   .oprec-caption{gap:6px;font-size:9px}
   .oprec-caption small{font-size:8px}
+}
+
+/* ---------- About, activities, partners and contact ---------- */
+.profile{background:radial-gradient(ellipse 80% 520px at 95% -5%,#410c11,transparent 80%)}
+.profile-body{padding-block:clamp(42px,6vw,80px)}
+.profile h1,.profile h2,.profile h3{overflow-wrap:anywhere}
+.profile h1{margin-bottom:32px}
+.profile h2:not(.h-display),.profile h3{margin:0;font:700 clamp(26px,2.6vw,36px)/1.06 var(--f-display);text-transform:uppercase}
+.profile p:not(.oprec-team){color:#c4c4cc;margin:14px 0 22px}
+.profile article>span,.activity-feature span,.contact-layout span{display:block;color:#ff7777;margin-bottom:12px}
+.profile a:not(.btn){font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:12px}
+.profile a:not(.btn)::after{content:"→";color:#ff5555;font:400 21px/1 var(--f-body);transition:transform .2s}
+.profile a[href^="http"]:not(.btn)::after,.profile address a::after{content:"↗"}
+.profile a:not(.btn):hover::after{transform:translateX(4px)}
+.profile a:not(.btn):hover{color:#ff7777}
+.feature{background:
+  linear-gradient(105deg,#09090b 22%,transparent 72%),
+  radial-gradient(circle at 1px 1px,#ffffff12 1px,transparent 1.3px) 0 0/13px 13px,
+  radial-gradient(ellipse at 80% 50%,#8e171f,transparent 60%);border-bottom:1px solid var(--line);overflow:hidden}
+.feature .wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding-block:clamp(52px,6vw,90px)}
+.feature h1{margin-bottom:20px}
+.feature h1 span{white-space:nowrap}
+.feature__text p:not(.oprec-team){max-width:48ch;font-size:18px;color:#dddde3;margin-bottom:28px}
+.team-cars{position:relative;isolation:isolate;aspect-ratio:1.7}
+.team-cars::before{content:"62";position:absolute;top:-16%;right:2%;font:800 clamp(185px,23vw,300px)/1 var(--f-display);
+  transform:skew(-12deg);color:transparent;-webkit-text-stroke:1.5px #ff8e8e7a;letter-spacing:-.04em}
+.team-cars img{position:absolute;filter:drop-shadow(0 14px 12px #0009);width:78%;top:0;left:-6%}
+.team-cars img+img{width:108%;max-width:none;top:10%;left:6%}
+.partner-mark{width:65%;justify-self:center;filter:drop-shadow(0 20px 30px #24050788)}
+.disciplines,.stories,.vehicles,.contact-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:36px}
+.disciplines{grid-template-columns:repeat(3,minmax(0,1fr))}
+.disciplines article,.stories article{border-top:1px solid #ffffff38;padding-top:24px;display:flex;flex-direction:column;align-items:flex-start}
+.profile article>a{margin-top:auto}
+.profile .profile-end{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #ffffff30;margin-top:40px;padding-top:22px}
+.profile .profile-end p{margin:0;font-size:14px}
+.vehicle-art{height:clamp(230px,25vw,330px);border-top:2px solid var(--red)}
+.vehicle-art span{position:absolute;top:18px;left:18px}
+.vehicle-art img{width:100%;height:80%;margin-top:46px;object-fit:contain;filter:drop-shadow(0 12px 9px #0009)}
+.vehicles article:last-child img{position:absolute;height:auto;width:118%;max-width:none;left:-6%;top:50%;margin:0;transform:translateY(-54%)}
+.vehicle-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:24px}
+.vehicle-title strong{font:700 30px/1 var(--f-display);color:#ff5050}
+.vehicle-title small{font:500 13px var(--f-mono);color:#ddd}
+.profile ul{list-style:none;margin:0;padding:0}
+.vehicles li{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.vehicles li::before{content:"";display:inline-block;width:7px;height:7px;background:var(--red2);margin-right:14px;transform:skew(-20deg)}
+.race-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.race-filter button{padding:9px 18px;border:1px solid #ffffff30;background:#ffffff06;font-weight:600;font-size:14px}
+.race-filter button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.race-filter button:hover{border-color:var(--red2)}
+.race-log article:not([hidden]){display:grid;align-items:center;grid-template-columns:1fr 3.1fr 3.4fr 1fr;gap:20px;padding:26px 0;border-top:1px solid #ffffff26}
+.race-log time{font:800 clamp(36px,4.4vw,56px)/1 var(--f-display);transform:skew(-9deg);color:#ff4949}
+.profile .race-log h2{font-size:clamp(23px,2.1vw,29px)}
+.profile .race-log p{margin:6px 0 0;font-size:14px}
+.race-log li{display:flex;gap:12px;padding-block:3px;font-size:15px}
+.race-log b{min-width:30px;font:500 14px/1.75 var(--f-mono);color:#ff8888}
+.profile .race-log a{justify-self:end;margin:0;font-size:14px}
+.activity-feature{padding:clamp(32px,4vw,62px);margin-top:36px;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.activity-feature img{position:absolute;width:54%;right:-4%;top:50%;transform:translateY(-58%);z-index:-1}
+.profile .activity-feature p,.profile .contact-lab p{color:#e4d5d6}
+.contact-layout{align-items:center;gap:clamp(32px,7vw,100px)}
+.contact-layout address{display:grid;font-style:normal}
+.profile address a:not(.btn){display:block;position:relative;border-top:1px solid #ffffff2b;padding:16px 28px 16px 0;font-size:clamp(18px,2vw,24px);overflow-wrap:anywhere}
+.profile address a::after{position:absolute;right:0;top:40%}
+.contact-layout address span{margin-bottom:3px}
+.contact-lab{padding:clamp(26px,4.5vw,64px);border-top:2px solid var(--red)}
+.contact-lab svg{width:52px;fill:none;stroke:#fff;stroke-width:2.3;margin-bottom:24px}
+.contact-lab span{color:#ffaaaa}
+@media(max-width:940px){
+  .race-log article:not([hidden]){grid-template-columns:100px 1fr auto;gap:12px}
+  .race-log ul{grid-area:2 / 2 / 3 / -1}
+  .disciplines{gap:22px}
+  .ach__card{padding:18px}
+}
+@media(max-width:760px){
+  .feature .wrap,.disciplines,.stories,.vehicles,.contact-layout,.activity-feature{grid-template-columns:minmax(0,1fr)}
+  .feature .wrap{padding-block:42px 16px;gap:18px}
+  [data-panel="partner"] .feature .wrap{padding-bottom:42px}
+  .profile .btn{padding-inline:24px;text-align:center}
+  .partner-mark{display:none}
+  .feature__text p:not(.oprec-team){font-size:16px}
+  .team-cars{width:min(96%,450px);justify-self:center}
+  .team-cars::before{font-size:clamp(140px,45vw,240px);top:0}
+  .disciplines,.stories,.vehicles,.contact-layout{gap:32px;margin-top:28px}
+  .vehicle-art{height:clamp(210px,58vw,320px)}
+  .vehicle-art img{margin-top:40px}
+  .activity-feature{padding:24px 24px 34vw}
+  .activity-feature img{top:auto;bottom:0;right:-8%;width:114%;max-width:none;transform:translateY(21%)}
+  .race-log article:not([hidden]){grid-template-columns:1fr 1fr;gap:14px}
+  .race-log article>div,.race-log ul{grid-column:1/-1;grid-row:auto}
+  .profile .race-log a{grid-column:2;grid-row:1}
+  .race-filter button{font-size:13px;padding:9px 11px}
+  .race-log li{font-size:14px}
 }
 
 /* ---------- Footer global ---------- */
@@ -363,8 +460,9 @@ body.is-loading{overflow:hidden}
   .brand__name{font-size:19px}
   .hero{aspect-ratio:auto;height:clamp(300px,50vh,460px)}
   .ach__grid{grid-template-columns:1fr;grid-template-rows:none}
-  .ach__card{height:230px}
-  .ach__card--big{grid-row:auto;height:300px}
+  .ach__card{padding:22px}
+  .ach__card>div:last-child{min-height:0}
+  .ach__card img{height:170px}
   .ach__cta{justify-content:stretch}.ach__cta .btn{width:100%;text-align:center}
 }
 @media (max-width:768px){

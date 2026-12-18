@@ -76,20 +76,25 @@
   const maxFiles = 5;
   const maxBytes = 5 * 1024 * 1024;
 
+  function fileSize(bytes) {
+    return bytes < 1024 * 1024
+      ? Math.ceil(bytes / 1024) + ' KB'
+      : (bytes / 1024 / 1024).toFixed(1) + ' MB';
+  }
+
   function fileRow(file) {
     const row = document.createElement('li');
     const name = document.createElement('span');
     const size = document.createElement('small');
     name.textContent = file.name;
-    size.textContent = file.size < 1024 * 1024
-      ? Math.ceil(file.size / 1024) + ' KB'
-      : (file.size / 1024 / 1024).toFixed(1) + ' MB';
+    size.textContent = fileSize(file.size);
     row.append(name, size);
     return row;
   }
 
   function renderFiles() {
     count.value = files.length + ' / ' + maxFiles + ' berkas';
+    if (files.length) count.value += ' · ' + fileSize(files.reduce((sum, file) => sum + file.size, 0));
     list.replaceChildren();
     files.forEach(function (file, index) {
       const row = fileRow(file);
@@ -165,7 +170,9 @@
     status.classList.remove('failed');
     status.textContent = send.hidden
       ? 'Mode pratinjau. Berkas belum dikirim karena halaman ini belum terhubung ke server unggah.'
-      : 'Pendaftaran ini akan disimpan di server lokal untuk uji coba.';
+      : ['127.0.0.1', 'localhost'].includes(location.hostname)
+        ? 'Pendaftaran ini akan disimpan di server lokal untuk uji coba.'
+        : 'Pastikan semua berkas sudah sesuai sebelum mengirim pendaftaran.';
     review.showModal();
   });
 
@@ -190,7 +197,7 @@
         return;
       }
       review.querySelector('h2').textContent = 'Pendaftaran tersimpan';
-      status.textContent = 'Berkas tersimpan di server lokal dengan kode ' + result.id + '.';
+      status.textContent = 'Berkas tersimpan dengan kode ' + result.id + '.';
       summary.hidden = send.hidden = true;
       back.textContent = 'Selesai';
       form.reset();
