@@ -119,6 +119,13 @@
   /* ---------- Hasil kompetisi ---------- */
   var filters = document.querySelectorAll('.race-filter button');
   var races = document.querySelectorAll('.race-log article');
+  var raceCount = document.querySelector('.race-count');
+  function updateRaceCount() {
+    if (!raceCount) return;
+    var n = 0;
+    races.forEach(function (race) { if (!race.hidden) n++; });
+    raceCount.textContent = n + (n === 1 ? ' result' : ' results');
+  }
   filters.forEach(function (button) {
     button.addEventListener('click', function () {
       var series = button.dataset.series;
@@ -128,8 +135,10 @@
       races.forEach(function (race) {
         race.hidden = series !== 'all' && race.dataset.series !== series;
       });
+      updateRaceCount();
     });
   });
+  updateRaceCount();
 
   /* ---------- 3c. Main Research: klik/tap pilih unit, klik lagi = reset ---------- */
   var garage = document.getElementById('garage');
@@ -220,3 +229,129 @@
     start();
   })();
 })();
+
+/* ---------- Activities / External & Internal: scroll-arrow + reveal (scope .xi, tidak mengganggu kode di atas) ---------- */
+(function () {
+  'use strict';
+  var root = document.querySelector('.xi');
+  if (!root) return;
+  var body = root.querySelector('#xi-body');
+  var btn = root.querySelector('.xi-scroll');
+  var cards = root.querySelectorAll('.xi-card');
+  var reduce = window.matchMedia('(prefers-reduced-motion:reduce)');
+
+  if (btn && body) {
+    btn.addEventListener('click', function () {
+      body.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+    });
+  }
+
+  if (!('IntersectionObserver' in window)) return;     // tanpa IO: konten tetap tampil
+  root.classList.add('xi-js');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+  cards.forEach(function (el) { io.observe(el); });
+})();
+
+/* ---------- Partner: responsive percentage hotspots ---------- */
+(function () {
+  'use strict';
+
+  // Koordinat memakai persentase terhadap gambar asli; ubah nilai di sini saat kalibrasi.
+  var PARTNER_LINKS = {
+    sponsors: [
+      { key: 'hunting-energy-asia-indonesia', label: 'Hunting Energy Asia Indonesia', url: 'https://www.huntingplc.com', x: 37.5, y: 27.0, w: 25.5, h: 12.5 },
+      { key: 'pln-nusantara-power', label: 'PLN Nusantara Power', url: 'https://plnnusantarapower.co.id', x: 16.5, y: 43.0, w: 22.0, h: 4.5 },
+      { key: 'pln-mobile-pln', label: 'PLN & PLN Mobile', url: 'https://web.pln.co.id', x: 41.0, y: 42.5, w: 20.5, h: 5.0 },
+      { key: 'pln-puslitbang', label: 'PLN Puslitbang', url: 'https://litbang.pln.co.id', x: 66.5, y: 43.0, w: 17.5, h: 4.5 },
+      { key: 'aprobi', label: 'APROBI', url: 'https://aprobi.or.id', x: 10.0, y: 48.5, w: 7.0, h: 5.0 },
+      { key: 'haston', label: 'HASTON', url: 'https://haston.co.id', x: 24.5, y: 49.5, w: 11.5, h: 3.5 },
+      { key: 'timah', label: 'Timah', url: 'https://www.timah.com', x: 40.0, y: 49.5, w: 14.0, h: 3.5 },
+      { key: 'herona-express', label: 'Herona Express', url: 'https://www.heronaexpress.co.id', x: 59.0, y: 48.5, w: 15.0, h: 5.0 },
+      { key: 'rsv', label: 'RSV', url: '#TODO-rsv', x: 79.0, y: 49.5, w: 11.0, h: 3.5 },
+      { key: 'sunlu', label: 'SUNLU', url: 'https://www.sunlu.com', x: 7.5, y: 56.0, w: 11.0, h: 3.0 },
+      { key: 'pertamina-gas-negara-pgn', label: 'Pertamina Gas Negara (PGN)', url: 'https://www.pgn.co.id', x: 28.0, y: 55.5, w: 14.0, h: 4.0 },
+      { key: 'pertamina-hulu-energi-phe', label: 'Pertamina Hulu Energi (PHE)', url: 'https://phe.pertamina.com', x: 49.0, y: 55.5, w: 14.0, h: 4.0 },
+      { key: 'pgn-saka', label: 'PGN Saka', url: 'https://www.pgnsaka.com', x: 75.0, y: 55.5, w: 17.0, h: 4.0 },
+      { key: 'pama', label: 'PAMA', url: 'https://www.pamapersada.com', x: 9.0, y: 60.5, w: 6.0, h: 5.0 },
+      { key: 'jm-coal-mining', label: 'JM Coal Mining', url: '#TODO-jm-coal-mining', x: 22.5, y: 60.5, w: 7.0, h: 5.0 },
+      { key: 'skk-migas', label: 'SKK Migas', url: 'https://www.skkmigas.go.id', x: 36.0, y: 60.5, w: 7.0, h: 5.0 },
+      { key: 'jasa-marga', label: 'Jasa Marga', url: 'https://www.jasamarga.com', x: 50.5, y: 60.5, w: 9.0, h: 5.0 },
+      { key: 'waskita', label: 'Waskita', url: 'https://www.waskita.co.id', x: 68.0, y: 60.5, w: 8.0, h: 5.0 },
+      { key: 'dirgantara-indonesia-iae', label: 'PT Dirgantara Indonesia (Indonesian Aerospace / IAe)', url: 'https://www.indonesian-aerospace.com', x: 83.0, y: 60.5, w: 8.0, h: 5.0 },
+      { key: 'belkote', label: 'Belkote', url: 'https://belkote.com', x: 8.0, y: 67.5, w: 13.0, h: 3.5 },
+      { key: 'astra-honda-motor-ahm', label: 'PT Astra Honda Motor (AHM)', url: 'https://www.astra-honda.com', x: 30.0, y: 67.5, w: 14.0, h: 3.5 },
+      { key: 'altair', label: 'Altair', url: 'https://altair.com', x: 52.0, y: 67.5, w: 16.0, h: 3.5 },
+      { key: 'kian-santang-muliatama', label: 'PT Kian Santang Muliatama Tbk', url: 'https://kianmulia.com/', x: 77.0, y: 67.5, w: 14.0, h: 3.5 },
+      { key: 'badak-lng', label: 'Badak LNG', url: 'https://www.badaklng.co.id', x: 8.5, y: 73.0, w: 7.0, h: 5.0 },
+      { key: 'sarana-jaya', label: 'Sarana Jaya', url: 'https://sarana-jaya.co.id', x: 22.0, y: 73.0, w: 13.0, h: 5.0 },
+      { key: 'united-tractors', label: 'United Tractors', url: 'https://www.unitedtractors.com', x: 40.0, y: 73.0, w: 10.0, h: 5.0 },
+      { key: 'petrokimia-gresik', label: 'Petrokimia Gresik', url: 'https://www.petrokimia-gresik.com', x: 58.0, y: 73.0, w: 14.0, h: 5.0 },
+      { key: 'kalmar-indotraktor', label: 'Kalmar / Indotraktor', url: 'https://www.kalmarglobal.com', x: 80.0, y: 73.0, w: 12.0, h: 5.0 },
+      { key: 'pustek-et', label: 'PUSTEK E&T', url: 'https://pustek.com/', x: 16.0, y: 81.0, w: 15.0, h: 4.0 },
+      { key: 'inka', label: 'INKA', url: 'https://www.inka.co.id', x: 44.0, y: 81.0, w: 10.0, h: 4.0 },
+      { key: 'rapid-harness', label: 'Rapid Harness', url: '#TODO-rapid-harness', x: 59.0, y: 81.0, w: 25.0, h: 4.0 },
+      { key: 'catur-elang-energi', label: 'Catur Elang Energi', url: 'https://cee.co.id/', x: 19.0, y: 87.0, w: 17.0, h: 4.0 },
+      { key: 'insight', label: 'Insight', url: '#TODO-insight', x: 46.0, y: 87.0, w: 10.0, h: 4.0 },
+      { key: 'yayasan-inspirasi-indonesia-membangun-yiim', label: 'Yayasan Inspirasi Indonesia Membangun (YIIM)', url: 'https://yiim.or.id', x: 69.0, y: 87.0, w: 15.0, h: 4.0 }
+    ],
+    media: [
+      { key: 'good-news-from-indonesia-gnfi', label: 'Good News From Indonesia (GNFI)', url: 'https://www.goodnewsfromindonesia.id', x: 31.0, y: 30.0, w: 38.0, h: 9.0 },
+      { key: 'trans7', label: 'TRANS7', url: 'https://www.trans7.co.id', x: 16.0, y: 44.0, w: 25.0, h: 6.0 },
+      { key: 'tvri-world', label: 'TVRI World', url: 'https://tvri.go.id', x: 49.0, y: 44.0, w: 34.0, h: 6.0 },
+      { key: 'veedfox', label: 'VeedFOX', url: '#TODO-veedfox', x: 15.0, y: 56.0, w: 22.0, h: 4.0 },
+      { key: 'ubtv', label: 'UBTV', url: 'https://ubtv.ub.ac.id', x: 45.0, y: 55.0, w: 20.0, h: 5.0 },
+      { key: 'kanal-24', label: 'Kanal 24', url: 'https://kanal24.co.id', x: 70.0, y: 54.0, w: 12.0, h: 7.0 },
+      { key: 'urbanfeed', label: 'UrbanFeed', url: 'https://urbanfeed.news/', x: 15.0, y: 65.0, w: 12.0, h: 6.0 },
+      { key: 'seru-co-id', label: 'SERU.co.id', url: 'https://seru.co.id', x: 34.0, y: 65.0, w: 27.0, h: 4.5 },
+      { key: 'indozone', label: 'INDOZONE', url: 'https://www.indozone.id', x: 66.0, y: 65.0, w: 17.0, h: 5.5 },
+      { key: 'suara-com', label: 'Suara.com', url: 'https://www.suara.com', x: 17.0, y: 75.0, w: 34.0, h: 4.0 },
+      { key: 'rri', label: 'RRI', url: 'https://rri.co.id', x: 60.0, y: 74.0, w: 25.0, h: 5.0 },
+      { key: 'times-indonesia', label: 'TIMES Indonesia', url: 'https://timesindonesia.co.id', x: 27.0, y: 82.0, w: 44.0, h: 6.5 }
+    ]
+  };
+
+  Object.keys(PARTNER_LINKS).forEach(function (group) {
+    var layer = document.querySelector('[data-partner-hotspots="' + group + '"]');
+    if (!layer) return;
+    PARTNER_LINKS[group].forEach(function (item) {
+      var link = document.createElement('a');
+      var todo = !item.url || item.url.indexOf('#TODO') === 0;
+
+      link.className = 'partner-hotspot';
+      link.setAttribute('aria-label', item.label + (todo ? ' — link belum diverifikasi' : ' — buka situs eksternal'));
+      link.dataset.partnerKey = item.key;
+
+      if (todo) {
+        // Placeholder links must never navigate or open a new tab.
+        link.href = '#';
+        link.dataset.todo = 'true';
+        link.setAttribute('aria-disabled', 'true');
+        link.setAttribute('tabindex', '-1');
+        link.title = 'Link belum diverifikasi';
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+        });
+      } else {
+        link.href = item.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+
+      link.style.left = item.x + '%';
+      link.style.top = item.y + '%';
+      link.style.width = item.w + '%';
+      link.style.height = item.h + '%';
+      layer.appendChild(link);
+    });
+  });
+
+  // Kedua artwork selalu ditampilkan berurutan; tidak ada toggle/crossfade.
+  // Setiap hotspot dibuat di layer milik gambar yang bersangkutan.
+
+})();
+
