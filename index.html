@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apatte62 Brawijaya</title>
+<link rel="icon" href="assets/logo-apatte.png" type="image/png">
 <meta name="theme-color" content="#09090b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261219">
+<link rel="stylesheet" href="assets/our-car/garage.css?v=20261219b">
 </head>
 <body class="is-loading">
 
@@ -211,29 +213,30 @@
   </div>
 
   <div class="sub" data-parent="about" data-subpanel="car">
-    <div class="wrap profile-body">
-      <p class="oprec-team">About us / Vehicle research</p>
-      <h1 class="h-display">Our <span class="r">Cars</span></h1>
-      <div class="vehicles">
-        <article>
-          <div class="vehicle-art">
-            <span>01 / Urban Electric</span>
-            <img src="assets/car-home-1.webp" alt="Front view of the red, white and black Marsela EV" loading="lazy">
-          </div>
-          <div class="vehicle-title"><h2>Marsela EV</h2><strong>257.69 <small>km/kWh</small></strong></div>
-          <p>How far can we go on one kilowatt-hour? Marsela EV brings that question to a four-wheel urban concept car.</p>
-          <ul><li>Throttle response control</li><li>Lighter wheel assemblies</li><li>High-accuracy telemetry</li></ul>
-        </article>
-        <article>
-          <div class="vehicle-art">
-            <span>02 / Prototype Diesel</span>
-            <img src="assets/car-home-2.webp" alt="Side view of the low, streamlined Nogososro diesel prototype" loading="lazy">
-          </div>
-          <div class="vehicle-title"><h2>Nogososro</h2><strong>652.91 <small>km/L</small></strong></div>
-          <p>Nogososro pairs a lightweight chassis with a diesel engine. We study how stroke and compression affect the distance it can travel on a litre of fuel.</p>
-          <ul><li>Lightweight chassis</li><li>Stationary shaft and clutch system</li><li>Engine stroke and compression tuning</li></ul>
-        </article>
+    <section id="our-car" tabindex="-1" aria-label="Our Car">
+      <div class="car-toolbar">
+        <div class="car-tabs" role="group" aria-label="Vehicle details">
+          <button type="button">Overview</button>
+          <button type="button">Specifications</button>
+          <button type="button">Achievements</button>
+        </div>
+        <span class="car-count"><b>01</b> / 07</span>
       </div>
+      <div class="car-scene" data-page="0" role="group" aria-label="Swipe horizontally to change vehicles. Swipe vertically to change details.">
+        <div class="glow"></div>
+        <div class="surface"></div>
+        <div class="horizon"></div>
+        <div class="car-stage"></div>
+        <div class="switcher" role="group" aria-label="Switch vehicles">
+          <button type="button" class="prev" aria-label="Previous vehicle" title="Previous vehicle"></button>
+          <span>Vehicles</span>
+          <button type="button" class="next" aria-label="Next vehicle" title="Next vehicle"></button>
+        </div>
+        <button type="button" class="go"></button>
+      </div>
+      <div class="car-picker" role="group" aria-label="Select vehicle"></div>
+    </section>
+    <div class="wrap profile-body">
       <div class="profile-end"><p>Each figure is the car’s best recorded result in its own energy class.</p><a href="#activities/competition">View competition results</a></div>
     </div>
   </div>
@@ -523,7 +526,8 @@
   <p class="site-footer__copy">&copy; 2026 Apatte62 Brawijaya</p>
 </footer>
 
-<script src="main.js?v=20261219"></script>
+<script src="assets/our-car/garage.js?v=20261219"></script>
+<script src="main.js?v=20261219car"></script>
 <script src="oprec.js?v=20261219"></script>
 </body>
 </html>

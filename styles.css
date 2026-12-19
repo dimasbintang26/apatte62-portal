@@ -151,11 +151,11 @@ body.is-loading{overflow:hidden}
 .ach .h-display{text-align:left}
 .ach .h-display em{color:#fff}
 .ach__grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;margin-top:32px}
-.ach__card,.vehicle-art,.activity-feature,.contact-lab{position:relative;isolation:isolate;overflow:hidden;background:
+.ach__card,.activity-feature,.contact-lab{position:relative;isolation:isolate;overflow:hidden;background:
   radial-gradient(circle at 1px 1px,#ffffff12 1px,transparent 1.2px) 0 0/14px 14px,
   radial-gradient(ellipse at 78% 30%,#791419,transparent 70%),#110d10}
 .ach__card{padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;border-top:3px solid #fff}
-.ach__card small,.profile article>span,.vehicle-art span,.activity-feature span,.contact-layout span{
+.ach__card small,.profile article>span,.activity-feature span,.contact-layout span{
   text-transform:uppercase;font:500 12px/1.5 var(--f-mono);letter-spacing:.09em}
 .ach__card>div:last-child{min-height:90px}
 .ach__card img{width:100%;height:clamp(135px,14vw,180px);object-fit:contain;transform:scale(1.12)}
@@ -341,22 +341,13 @@ body.is-loading{overflow:hidden}
 .team-cars img{position:absolute;filter:drop-shadow(0 14px 12px #0009);width:78%;top:0;left:-6%}
 .team-cars img+img{width:108%;max-width:none;top:10%;left:6%}
 .partner-mark{width:65%;justify-self:center;filter:drop-shadow(0 20px 30px #24050788)}
-.disciplines,.stories,.vehicles,.contact-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:36px}
+.disciplines,.stories,.contact-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:36px}
 .disciplines{grid-template-columns:repeat(3,minmax(0,1fr))}
 .disciplines article,.stories article{border-top:1px solid #ffffff38;padding-top:24px;display:flex;flex-direction:column;align-items:flex-start}
 .profile article>a{margin-top:auto}
 .profile .profile-end{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid #ffffff30;margin-top:40px;padding-top:22px}
 .profile .profile-end p{margin:0;font-size:14px}
-.vehicle-art{height:clamp(230px,25vw,330px);border-top:2px solid var(--red)}
-.vehicle-art span{position:absolute;top:18px;left:18px}
-.vehicle-art img{width:100%;height:80%;margin-top:46px;object-fit:contain;filter:drop-shadow(0 12px 9px #0009)}
-.vehicles article:last-child img{position:absolute;height:auto;width:118%;max-width:none;left:-6%;top:50%;margin:0;transform:translateY(-54%)}
-.vehicle-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:24px}
-.vehicle-title strong{font:700 30px/1 var(--f-display);color:#ff5050}
-.vehicle-title small{font:500 13px var(--f-mono);color:#ddd}
 .profile ul{list-style:none;margin:0;padding:0}
-.vehicles li{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
-.vehicles li::before{content:"";display:inline-block;width:7px;height:7px;background:var(--red2);margin-right:14px;transform:skew(-20deg)}
 .race-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .race-filter button{padding:9px 18px;border:1px solid #ffffff30;background:#ffffff06;font-weight:600;font-size:14px}
 .race-filter button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
@@ -386,7 +377,7 @@ body.is-loading{overflow:hidden}
   .ach__card{padding:18px}
 }
 @media(max-width:760px){
-  .feature .wrap,.disciplines,.stories,.vehicles,.contact-layout,.activity-feature{grid-template-columns:minmax(0,1fr)}
+  .feature .wrap,.disciplines,.stories,.contact-layout,.activity-feature{grid-template-columns:minmax(0,1fr)}
   .feature .wrap{padding-block:42px 16px;gap:18px}
   [data-panel="partner"] .feature .wrap{padding-bottom:42px}
   .profile .btn{padding-inline:24px;text-align:center}
@@ -394,9 +385,7 @@ body.is-loading{overflow:hidden}
   .feature__text p:not(.oprec-team){font-size:16px}
   .team-cars{width:min(96%,450px);justify-self:center}
   .team-cars::before{font-size:clamp(140px,45vw,240px);top:0}
-  .disciplines,.stories,.vehicles,.contact-layout{gap:32px;margin-top:28px}
-  .vehicle-art{height:clamp(210px,58vw,320px)}
-  .vehicle-art img{margin-top:40px}
+  .disciplines,.stories,.contact-layout{gap:32px;margin-top:28px}
   .activity-feature{padding:24px 24px 34vw}
   .activity-feature img{top:auto;bottom:0;right:-8%;width:114%;max-width:none;transform:translateY(21%)}
   .race-log article:not([hidden]){grid-template-columns:1fr 1fr;gap:14px}

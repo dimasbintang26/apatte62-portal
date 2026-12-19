@@ -59,4 +59,13 @@ test('only public assets are served and WebP cache revalidation works', async t 
   const cached = await fetch(image, { headers: { 'If-None-Match': response.headers.get('etag') } });
   assert.equal(cached.status, 304);
   assert.equal((await fetch(url + '/source-images/car-home-1.png')).status, 404);
+  for (const [file, type] of [
+    ['garage.css?v=1', 'text/css'], ['garage.js', 'text/javascript'],
+    ['images/marsela-ice-ethanol.webp', 'image/webp'], ['fonts/Display.woff', 'font/woff']
+  ]) {
+    const asset = await fetch(url + '/assets/our-car/' + file);
+    assert.equal(asset.status, 200);
+    assert.equal(asset.headers.get('content-type').split(';')[0], type);
+  }
+  assert.equal((await fetch(url + '/assets/our-car/index.html')).status, 404);
 });
