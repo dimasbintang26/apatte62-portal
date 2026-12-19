@@ -127,8 +127,10 @@ async function upload(req, res, save) {
 
 const types = {
   html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8',
-  css: 'text/css; charset=utf-8', png: 'image/png', webp: 'image/webp', webm: 'video/webm'
+  css: 'text/css; charset=utf-8', png: 'image/png', webp: 'image/webp', webm: 'video/webm',
+  woff: 'font/woff', txt: 'text/plain; charset=utf-8'
 };
+const carAssets = /^\/assets\/our-car\/(garage\.(css|js)|images\/[\w-]+\.webp|fonts\/[\w-]+\.(woff|txt))$/;
 
 export function createPortal(storage, quota = defaultQuota) {
   const save = createStore(storage, quota);
@@ -139,7 +141,8 @@ export function createPortal(storage, quota = defaultQuota) {
         return await upload(req, res, save);
       }
       const page = path === '/' ? '/index.html' : path;
-      if (req.method !== 'GET' || !/^\/(index\.html|styles\.css|main\.js|oprec\.js|assets\/[\w-]+\.(png|webp|webm))$/.test(page)) {
+      const publicFile = /^\/(index\.html|styles\.css|main\.js|oprec\.js|assets\/[\w-]+\.(png|webp|webm))$/.test(page);
+      if (req.method !== 'GET' || !(publicFile || carAssets.test(page))) {
         return reply(res, 404, { error: 'Halaman tidak tersedia.' });
       }
       const source = new URL('.' + page, import.meta.url);

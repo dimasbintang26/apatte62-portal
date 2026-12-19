@@ -41,6 +41,9 @@
   var nav = document.getElementById('mainnav');
   var burger = document.getElementById('burger');
 
+  var ourCar = document.getElementById('our-car');
+  var setCarActive;
+
   function setOpen(item, open) {
     item.classList.toggle('is-open', open);
     var t = item.querySelector('.nav-trigger');
@@ -72,6 +75,9 @@
     closeDropdowns();
     nav.classList.remove('is-open');
     burger.setAttribute('aria-expanded', 'false');
+    var inCar = s.tab === 'about' && s.sub === 'car';
+    if (inCar && !setCarActive) setCarActive = createOurCar(ourCar);
+    if (setCarActive) setCarActive(inCar);
     if (location.hash === '#home/testimonials') {
       document.querySelector('.say').scrollIntoView({ behavior: 'instant' });
     } else {
