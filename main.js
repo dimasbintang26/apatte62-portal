@@ -72,7 +72,11 @@
     closeDropdowns();
     nav.classList.remove('is-open');
     burger.setAttribute('aria-expanded', 'false');
-    window.scrollTo(0, 0);
+    if (location.hash === '#home/testimonials') {
+      document.querySelector('.say').scrollIntoView({ behavior: 'instant' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
   }
 
   function go(path) {
@@ -105,6 +109,21 @@
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
   render();
+
+  /* ---------- Hasil kompetisi ---------- */
+  var filters = document.querySelectorAll('.race-filter button');
+  var races = document.querySelectorAll('.race-log article');
+  filters.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var series = button.dataset.series;
+      filters.forEach(function (option) {
+        option.setAttribute('aria-pressed', option === button);
+      });
+      races.forEach(function (race) {
+        race.hidden = series !== 'all' && race.dataset.series !== series;
+      });
+    });
+  });
 
   /* ---------- 3c. Main Research: klik/tap pilih unit, klik lagi = reset ---------- */
   var garage = document.getElementById('garage');

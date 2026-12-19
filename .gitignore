@@ -11,3 +11,6 @@ node_modules/
 .env
 secrets.txt
 *.bak
+
+# Paket hosting lokal
+/apatte62-hosting.zip
