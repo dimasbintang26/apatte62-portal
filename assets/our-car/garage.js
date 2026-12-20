@@ -9,6 +9,8 @@ function createOurCar(root) {
     'assets/our-car/images/nogososro.webp',
     'assets/our-car/images/anagata-fcv.webp',
     'assets/our-car/images/marsela-ice-ethanol.webp',
+    'assets/our-car/images/prototipe-listrik.webp',
+    'assets/our-car/images/hydropulse-motorcycle.webp',
   ];
   // Each callout stores a label, value, normalized photo coordinates and
   // separate desktop and phone positions. Different views can share a photo.
@@ -109,19 +111,12 @@ function createOurCar(root) {
       ],
     },
     {
-      id: 'hydropulse',
-      name: 'Hydropulse',
-      type: 'Fuel Cell Electric',
-      img: 2,
+      id: 'prototipe-listrik',
+      name: 'Prototipe Listrik',
+      type: 'Prototype Electric',
+      img: 7,
       angle: 0,
-      partner: 'PLN PUSLITBANG',
-      story:
-        'Apatte62 and PLN PUSLITBANG collaborated on the installation of a closed-cathode fuel cell in Hydropulse.',
-      specs: [
-        ['Electric motor', 'PMSM', 0.137, 0.53, 'leftTop', 'topLeft', 'Permanent magnet synchronous motor'],
-        ['Battery', 'LFP · 50.6 kWh', 0.48, 0.795, 'leftLow', 'lowLeft', 'Lithium iron phosphate'],
-        ['Fuel cell', 'Closed cathode', 0.808, 0.464, 'rightTop', 'topRight'],
-      ],
+      soon: true,
     },
     {
       id: 'gesits-g1',
@@ -140,6 +135,46 @@ function createOurCar(root) {
         ['Peak torque', '35.81 N·m', 0.745, 0.595, 'rightLow', 'lowRight'],
       ],
     },
+    {
+      id: 'hydropulse',
+      name: 'Hydropulse',
+      type: 'Fuel Cell Electric',
+      img: 2,
+      angle: 0,
+      partner: 'PLN PUSLITBANG',
+      story:
+        'Apatte62 and PLN PUSLITBANG collaborated on the installation of a closed-cathode fuel cell in Hydropulse.',
+      specs: [
+        ['Electric motor', 'PMSM', 0.137, 0.53, 'leftTop', 'topLeft', 'Permanent magnet synchronous motor'],
+        ['Battery', 'LFP · 50.6 kWh', 0.48, 0.795, 'leftLow', 'lowLeft', 'Lithium iron phosphate'],
+        ['Fuel cell', 'Closed cathode', 0.808, 0.464, 'rightTop', 'topRight'],
+      ],
+    },
+    {
+      id: 'hydropulse-motorcycle',
+      name: 'Hydropulse Motorcycle',
+      type: 'Hydrogen Motorcycle',
+      img: 8,
+      angle: 0,
+      partner: 'PLN PUSLITBANG',
+      // Centre x/y (%) and scale in Overview, Specifications and Achievements.
+      framing: {
+        desktop: [[50, 50, 1], [56, 47, 1.05], [28.5, 44.5, 1.16]],
+        mobile: [[50, 45, 1], [50, 46.5, 0.83], [50, 23, 0.72]],
+      },
+      highlights: [
+        ['Power', '2.57 → 2.78 HP'],
+        ['Range (+13%)', '36.76 → 41.60 km'],
+        ['Battery use', '2.72 → 2.50 %/km'],
+        ['Hydrogen use', '3.32 bar/km'],
+      ],
+      specs: [
+        ['Fuel cell', 'Open cathode', 0.16, 0.398, 'leftTop', 'topLeft', 'Supplementary power'],
+        ['Battery', 'Lithium-ion', 0.335, 0.656, 'leftLow', 'lowLeft', '48 V · 30.6 Ah'],
+        ['Power management', 'Current booster', 0.31, 0.515, 'rightTop', 'topRight', 'Power switching'],
+        ['Self-charging', 'While idle', 0.43, 0.705, 'rightLow', 'lowRight'],
+      ],
+    },
   ];
   const award =
     '<div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2c0 5 2 7 5 7M18 5h4c0 5-2 7-5 7M12 15v3q0 3 5 3H7q5 0 5-3"/></svg>Best result</div>';
@@ -147,6 +182,7 @@ function createOurCar(root) {
   const collaboration =
     '<div class="eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg>In collaboration with</div>';
   function result(v) {
+    if (v.soon) return award + '<div class="value pending">Soon</div>';
     if (v.partner) return collaboration + '<div class="value partner">' + v.partner + '</div>';
     const caption = v.distance ? 'Best time' : 'Best efficiency';
     return (
@@ -159,6 +195,11 @@ function createOurCar(root) {
     );
   }
   function performanceNote(v) {
+    if (v.soon) return '';
+    if (v.highlights) {
+      const rows = v.highlights.map(([key, value]) => '<dt>' + key + '</dt><dd>' + value + '</dd>');
+      return '<div class="eyebrow">Research highlight</div><dl class="findings">' + rows.join('') + '</dl>';
+    }
     if (v.partner) return '<p>' + v.story + '</p>';
     // Derived from the displayed record, not an independent measurement.
     const label = v.distance ? 'Average speed over 201 m' : 'Consumption per km';
@@ -182,6 +223,7 @@ function createOurCar(root) {
   const picker = $('.car-picker'),
     stage = $('.car-stage'),
     counter = $('.car-count b');
+  counter.after(' / ' + String(total).padStart(2, '0'));
   const small = matchMedia('(max-width:740px) and (min-height:511px),(max-aspect-ratio:4/5)'),
     reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const wrap = (n, len = total) => ((n % len) + len) % len;
@@ -230,6 +272,7 @@ function createOurCar(root) {
   // Use its actual rendered bounds so the pins follow the image during zoom and drag.
   function drawDiagram(slide, progress, phone) {
     const { diagram, anchors, pic } = slide;
+    if (!diagram) return;
     diagram.style.visibility = progress > 0 ? 'visible' : 'hidden';
     if (!progress) return;
     const box = diagram.getBoundingClientRect(),
@@ -278,6 +321,8 @@ function createOurCar(root) {
     const el = document.createElement('section');
     const variant = v.label ? ' · ' + v.type.split(' ')[1] : '';
     el.className = 'slide';
+    if (v.framing) el.classList.add('motorcycle');
+    if (v.soon) el.classList.add('prototype-ev');
     el.dataset.vehicle = v.id;
     el.style.setProperty('--angle', v.angle + 'deg');
     el.style.setProperty('--size', Math.min(21, 180 / v.name.length) + 'vw');
@@ -294,13 +339,14 @@ function createOurCar(root) {
       v.name.toUpperCase().replace(/ (\S+)$/, ' <em>$1</em>') +
       '</h1></div>';
     const tech =
-      '<div class="info tech"><div class="category">Specifications' +
+      '<div class="info tech' + (v.specs ? ' annotated' : '') + '"><div class="category">Specifications' +
       variant +
       '</div><h2>' +
       v.name +
       '</h2>' +
+      (v.soon ? '<p>Soon</p>' : '') +
       '</div>' +
-      specifications(v);
+      (v.specs ? specifications(v) : '');
     const record =
       '<div class="info record"><div class="category">Achievements' +
       variant +
@@ -316,7 +362,7 @@ function createOurCar(root) {
     stage.append(el);
     const pic = find('.photo'),
       diagram = find('.diagram');
-    const anchors = v.specs.map(([key, value, x, y, part, slot], index) => {
+    const anchors = (v.specs || []).map(([key, value, x, y, part, slot], index) => {
       const group = diagram.querySelector('.leaders').children[index];
       return {
         label: find('.spec.' + part),
@@ -384,14 +430,13 @@ function createOurCar(root) {
     const start = poses[k],
       end = poses[(k + 1) % 3],
       arc = Math.sin(Math.PI * f) ** 2;
-    const annotated = 1 - ease(0, 0.5, Math.abs(offset(active - pos)));
+    const annotated = fleet[active].specs ? 1 - ease(0, 0.5, Math.abs(offset(active - pos))) : 0;
     const mapWeight = (k === 0 ? f : k === 1 ? 1 - f : 0) * annotated;
+    const lift = arc * (phone ? 1 : 1.6);
+    const zoomArc = arc * (phone ? 0.07 : k === 1 ? 0.035 : 0.105);
     const x = mix(start[0], end[0], f) - mapWeight * (phone ? 5 : 9),
-      y = mix(start[1], end[1], f) + mapWeight * (phone ? 21 : 0) - arc * (phone ? 1 : 1.6);
-    const zoom =
-      mix(start[2], end[2], f) +
-      mapWeight * (phone ? 0.14 : -0.11) +
-      arc * (phone ? 0.07 : k === 1 ? 0.035 : 0.105);
+      y = mix(start[1], end[1], f) + mapWeight * (phone ? 21 : 0) - lift;
+    const zoom = mix(start[2], end[2], f) + mapWeight * (phone ? 0.14 : -0.11) + zoomArc;
     const overview = Math.abs(offset(p, 3)),
       technical = Math.abs(offset(p - 1, 3)),
       achieved = Math.abs(offset(p - 2, 3));
@@ -407,13 +452,22 @@ function createOurCar(root) {
       if (hide) return;
       const visible = 1 - ease(0.02, 0.4, u);
       const step = phone ? 78 : 63;
+      let cx = x, cy = y, scale = zoom;
+      const framing = fleet[i].framing;
+      if (framing) {
+        const views = phone ? framing.mobile : framing.desktop;
+        const from = views[k], to = views[(k + 1) % 3];
+        cx = mix(from[0], to[0], f);
+        cy = mix(from[1], to[1], f) - lift;
+        scale = mix(from[2], to[2], f) + zoomArc;
+      }
       visual.style.transform =
         'translate3d(' +
-        (x - 50 + d * step) +
+        (cx - 50 + d * step) +
         '%,' +
-        (y - 50) +
+        (cy - 50) +
         '%,0) scale(' +
-        zoom * (1 - u * u * 0.28) +
+        scale * (1 - u * u * 0.28) +
         ')';
       visual.style.opacity = 1 - ease(0.26, 0.97, u);
       const hero = 1 - ease(0.02, 0.48, overview);
