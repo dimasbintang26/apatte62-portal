@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261219">
+<link rel="stylesheet" href="styles.css?v=20261221">
 <link rel="stylesheet" href="assets/our-car/garage.css?v=20261220">
 </head>
 <body class="is-loading">
@@ -56,98 +56,127 @@
 
 <!-- ===== HOME ===== -->
 <section class="panel" id="panel-home" data-panel="home">
+<!-- a) Hero-header -->
+  <section class="hero" id="home-hero" aria-label="Apatte62 Brawijaya">
+    <!-- Ganti src bila nama file hero-header Anda berbeda -->
+    <img class="hero__img" src="assets/hero.webp" alt="Apatte62 Brawijaya - What man believes, man can achieves" width="1895" height="761" fetchpriority="high" decoding="async">
+    <button type="button" class="hero__scroll" data-scroll-to="home-opening" aria-label="Scroll to Welcome section">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/><path d="M6 4l6 6 6-6" opacity=".55"/></svg>
+    </button>
+  </section>
 
-  <!-- a) Hero -->
-  <div class="hero">
-    <img src="assets/hero-header.webp" alt="Tim Apatte62 Brawijaya" class="hero__img" loading="lazy" fetchpriority="high">
-  </div>
+  <!-- b) Welcome / Opening (hero dark-red, halaman 1) -->
+  <section class="home-opening" id="home-opening" aria-labelledby="home-opening-title">
+    <!-- Filter SVG: mengubah logo-apatte.png menjadi siluet outline merah menyala -->
+    <svg class="home-svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="apatte-logo-outline" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+          <feMorphology in="SourceAlpha" operator="erode" radius="2.5" result="inner"/>
+          <feComposite in="SourceAlpha" in2="inner" operator="out" result="edge"/>
+          <feFlood flood-color="#ff2a2a" result="red"/>
+          <feComposite in="red" in2="edge" operator="in" result="line"/>
+          <feGaussianBlur in="line" stdDeviation="5" result="glow"/>
+          <feGaussianBlur in="SourceAlpha" stdDeviation="18" result="auraBlur"/>
+          <feFlood flood-color="#a8101a" flood-opacity=".38" result="auraRed"/>
+          <feComposite in="auraRed" in2="auraBlur" operator="in" result="aura"/>
+          <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .14 0" result="fill"/>
+          <feMerge>
+            <feMergeNode in="aura"/><feMergeNode in="fill"/><feMergeNode in="glow"/><feMergeNode in="line"/>
+          </feMerge>
+        </filter>
+      </defs>
+    </svg>
+    <span class="home-opening__beam home-opening__beam--a" aria-hidden="true"></span>
+    <span class="home-opening__beam home-opening__beam--b" aria-hidden="true"></span>
+    <span class="home-opening__beam home-opening__beam--c" aria-hidden="true"></span>
 
-  <!-- b) Welcome -->
-  <div class="welcome">
-    <div class="wrap wrap--narrow">
-      <h1 class="h-display">Welcome to <em>Apatte62 Brawijaya</em></h1>
-      <p>Apatte62 Brawijaya is a research team focused on developing energy-efficient and environmentally friendly vehicles. The team is committed to creating technologies that help protect the environment by reducing emissions that contribute to global warming.</p>
-      <p>To achieve this mission, Apatte62 Brawijaya conducts applied research on the most efficient vehicles, raises public awareness about renewable energy and the latest technological advancements, and develops paper-based studies to enhance the effectiveness of its applied research. With a strong foundation in innovation and collaboration, the team continues to push the boundaries of sustainable transportation and inspire the next generation of engineers.</p>
+    <div class="home-opening__visual">
+      <img class="home-opening__logo" src="assets/logo-apatte.png" alt="" aria-hidden="true" decoding="async">
+      <img class="home-opening__drivers" src="assets/driver.webp" alt="Two Apatte62 drivers wearing racing helmets" fetchpriority="high" decoding="async">
     </div>
-  </div>
 
-  <!-- c) Apatte62 Main Research -->
-  <div class="garage-sec">
-    <div class="wrap">
-      <h2 class="h-display h-display--md"><span class="r">APATTE62</span> MAIN RESEARCH</h2>
-      <p class="hint">TAP A VEHICLE TO INSPECT</p>
+    <div class="home-opening__inner">
+      <div class="home-opening__copy">
+        <p class="home-opening__eyebrow">WELCOME TO</p>
+        <h1 class="home-opening__brand" id="home-opening-title">APATTE62</h1>
+        <h2 class="home-opening__headline">ENGINEERING A MORE<br>EFFICIENT <span>FUTURE</span></h2>
+        <p class="home-opening__description">Apatte62 Brawijaya is a student research team developing energy-efficient vehicles through engineering, applied research, and innovation in sustainable transportation.</p>
+      </div>
     </div>
-    <div class="garage" id="garage">
-      <div class="garage__view">
-        <div class="garage__bg" aria-hidden="true"></div>
-        <div class="garage__stage">
-          <div class="tag tag--1" data-unit="marsela"><b>MARSELA EV</b><small class="tag__sub">Urban Electric</small></div>
-          <div class="tag tag--2" data-unit="nogososro"><b>NOGOSOSRO</b><small class="tag__sub">Prototype Diesel</small></div>
-          <figure class="car car--1" data-unit="marsela" tabindex="0" role="button" aria-pressed="false" aria-label="MARSELA EV, Urban Electric">
-            <img src="assets/car-home-1.webp" alt="" width="1400" height="841" loading="lazy" decoding="async">
-          </figure>
-          <figure class="car car--2" data-unit="nogososro" tabindex="0" role="button" aria-pressed="false" aria-label="NOGOSOSRO, Prototype Diesel">
-            <img src="assets/car-home-2.webp" alt="" width="1720" height="1146" loading="lazy" decoding="async">
-          </figure>
-        </div>
+
+    <span class="home-opening__smoke" aria-hidden="true"></span>
+    <button type="button" class="home-opening__scroll" data-scroll-to="home-research" aria-label="Scroll to next section"><span></span><span></span></button>
+  </section>
+
+  <!-- c) Main Research (halaman 2) -->
+  <section class="home-research" id="home-research" aria-labelledby="home-research-title">
+    <div class="home-research__media">
+      <img src="assets/mobil-home.webp" alt="Two Apatte62 energy-efficient cars racing on the circuit" loading="lazy" decoding="async">
+    </div>
+    <div class="home-research__inner">
+      <div class="home-research__copy">
+        <p class="home-research__eyebrow">Research in motion</p>
+        <h2 class="home-research__title" id="home-research-title">BUILT TO <span>GO FURTHER</span></h2>
+        <p class="home-research__text">Every detail matters. From vehicle design and powertrain development to testing and data-driven optimization, our research turns engineering ideas into more efficient performance on track.</p>
+        <a href="#about/car" data-go="about/car" class="home-research__cta">Go To Garage <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+    <ol class="home-research__index" aria-hidden="true"><li class="is-on">01</li><li>02</li><li>03</li><li>04</li></ol>
+  </section>
+
+  <!-- d) Season 2026 Highlights -->
+  <section class="s26" id="season-2026" aria-labelledby="s26-title">
+    <span class="s26__smoke" aria-hidden="true"></span>
+    <div class="s26__inner">
+      <header class="s26__head">
+        <p class="s26__eyebrow"><span>Season 2026 Achievements</span></p>
+        <h2 class="s26__title" id="s26-title">SEASON 2026 HIGHLIGHTS</h2>
+        <p class="s26__lead">A historic year of innovation, speed, and efficiency across national and international circuits.</p>
+      </header>
+
+      <div class="s26__stage" role="group" aria-roledescription="carousel" aria-label="Season 2026 highlights">
+        <button type="button" class="s26__arrow s26__arrow--prev" aria-label="Previous highlight"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <ul class="s26__track">
+        <li class="s26__card" data-slide="2" aria-roledescription="slide" aria-label="2 of 3">
+          <img src="assets/2026-highlight-2.webp" alt="Apatte62 Brawijaya team on stage with the university flag at Kontes Mobil Hemat Energi 2026" loading="lazy" decoding="async">
+          <span class="s26__loc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>UNIVERSITAS JEMBER · JEMBER</span>
+          <div class="s26__body">
+            <p class="s26__badge">DOUBLE CHAMPION</p>
+            <h3 class="s26__name">1ST · PROTOTYPE MPD DIESEL &amp; 2ND · URBAN MPD GASOLINE</h3>
+            <p class="s26__sub2">Kontes Mobil Hemat Energi 2026</p>
+          </div>
+        </li>
+        <li class="s26__card" data-slide="1" aria-roledescription="slide" aria-label="1 of 3">
+          <img src="assets/2026-highlight-1.webp" alt="Apatte62 Brawijaya team celebrating at Lusail International Circuit, Shell Eco-marathon 2026" loading="lazy" decoding="async">
+          <span class="s26__loc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>LUSAIL INTERNATIONAL CIRCUIT · DOHA, QATAR</span>
+          <div class="s26__body">
+            <p class="s26__badge">OVERALL DOMINANCE</p>
+            <h3 class="s26__name">1ST · PROTOTYPE HYDROGEN &amp; GLOBAL CHAMPIONSHIP QUALIFIER</h3>
+            <p class="s26__sub2">4th · Urban Battery Electric &nbsp;|&nbsp; 2nd · Safety Award &nbsp;|&nbsp; Shell Eco-marathon 2026</p>
+          </div>
+        </li>
+        <li class="s26__card" data-slide="3" aria-roledescription="slide" aria-label="3 of 3">
+          <img src="assets/2026-highlight-3.webp" alt="Apatte62 Brawijaya team with trophies and prize boards at PLN ICE 2026" loading="lazy" decoding="async">
+          <span class="s26__loc"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>INSTITUT TEKNOLOGI SEPULUH NOPEMBER · SURABAYA</span>
+          <div class="s26__body">
+            <p class="s26__badge">GRAND CHAMPION</p>
+            <h3 class="s26__name">1ST · DRAG BIKE STD EV &amp; ENGINEERING DESIGN</h3>
+            <p class="s26__sub2">PLN Innovation and Competition in Electricity (PLN ICE 2026)</p>
+          </div>
+        </li>
+        </ul>
+        <button type="button" class="s26__arrow s26__arrow--next" aria-label="Next highlight"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
 
-      <aside class="machine" data-for="marsela" hidden>
-        <h3 class="machine__name">MARSELA EV</h3>
-        <p class="machine__cat">Urban Electric</p>
-        <p class="machine__idx">Best Result</p>
-        <p class="machine__num">257.69<small>km/kWh</small></p>
-        <p class="machine__idx">Research Highlights</p>
-        <ul class="machine__list">
-          <li>Response Throttle Control</li>
-          <li>Wheelset Weight Optimization</li>
-          <li>High Accuracy Telemetry System</li>
-        </ul>
-        <button type="button" class="machine__close" data-close>Close / Reset</button>
-      </aside>
-
-      <aside class="machine" data-for="nogososro" hidden>
-        <h3 class="machine__name">NOGOSOSRO</h3>
-        <p class="machine__cat">Prototype Diesel</p>
-        <p class="machine__idx">Best Result</p>
-        <p class="machine__num">652.91<small>km/L</small></p>
-        <p class="machine__idx">Research Highlights</p>
-        <ul class="machine__list">
-          <li>Lightweight Chassis Base</li>
-          <li>Stationary Shaft and Clutch System</li>
-          <li>Engine Stroke and Compression Optimization</li>
-        </ul>
-        <button type="button" class="machine__close" data-close>Close / Reset</button>
-      </aside>
-
-      <div class="garage__cta"><a href="#about/car" data-go="about/car" class="btn btn--slant">To the Garage</a></div>
-    </div>
-  </div>
-
-  <!-- d) Achievements -->
-  <div class="ach">
-    <div class="wrap">
-      <h2 class="h-display h-display--md">Selected <em>Achievements</em></h2>
-      <div class="ach__grid">
-        <article class="ach__card ach__card--big">
-          <small>2026 &nbsp; / &nbsp; Qatar</small>
-          <div class="ach__record">538 <span>km/m³</span></div>
-          <div><h3>1st · Prototype Hydrogen</h3><p>Shell Eco-marathon Asia-Pacific &amp; Middle East</p></div>
-        </article>
-        <article class="ach__card">
-          <small>2025 &nbsp; / &nbsp; Jember, Indonesia</small>
-          <img src="assets/car-home-2.webp" alt="Nogososro" loading="lazy" decoding="async">
-          <div><h3>2nd · Prototype Diesel</h3><p>Kontes Mobil Hemat Energi</p></div>
-        </article>
-        <article class="ach__card">
-          <small>2025 &nbsp; / &nbsp; Qatar</small>
-          <img src="assets/car-home-1.webp" alt="Marsela EV" loading="lazy" decoding="async">
-          <div><h3>1st · Regional Championship</h3><p>Shell Eco-marathon Asia</p></div>
-        </article>
+      <div class="s26__dots" role="group" aria-label="Choose highlight">
+        <button type="button" class="s26__dot" data-slide="1" aria-label="Show highlight 1: Shell Eco-marathon 2026"></button>
+        <button type="button" class="s26__dot" data-slide="2" aria-label="Show highlight 2: Kontes Mobil Hemat Energi 2026"></button>
+        <button type="button" class="s26__dot" data-slide="3" aria-label="Show highlight 3: PLN ICE 2026"></button>
       </div>
-      <div class="ach__cta"><a href="#activities/competition" data-go="activities/competition" class="btn btn--white btn--slant">Explore competition results</a></div>
+
+      <div class="s26__cta-wrap"><a href="#activities/competition" data-go="activities/competition" class="s26__cta">Explore all achievements <span aria-hidden="true">&rarr;</span></a></div>
     </div>
-  </div>
+  </section>
 
   <!-- e) Testimonials -->
   <div class="say">

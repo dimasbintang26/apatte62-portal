@@ -14,9 +14,9 @@
   function hideLoader() {
     if (done) return;
     done = true;
-    loader.classList.add('hide');
+    if (loader) loader.classList.add('hide');
     document.body.classList.remove('is-loading');
-    setTimeout(function () { loader.remove(); }, 800);
+    if (loader) setTimeout(function () { loader.remove(); }, 800);
   }
   setTimeout(hideLoader, 4500);                       // fallback anti-nyangkut
   if (video) {
@@ -73,13 +73,14 @@
       a.classList.toggle('is-active', a.dataset.parent === s.tab && a.dataset.sub === s.sub);
     });
     closeDropdowns();
-    nav.classList.remove('is-open');
-    burger.setAttribute('aria-expanded', 'false');
+    if (nav) nav.classList.remove('is-open');
+    if (burger) burger.setAttribute('aria-expanded', 'false');
     var inCar = s.tab === 'about' && s.sub === 'car';
-    if (inCar && !setCarActive) setCarActive = createOurCar(ourCar);
+    if (inCar && !setCarActive && ourCar && typeof createOurCar === 'function') setCarActive = createOurCar(ourCar);
     if (setCarActive) setCarActive(inCar);
     if (location.hash === '#home/testimonials') {
-      document.querySelector('.say').scrollIntoView({ behavior: 'instant' });
+      var saySection = document.querySelector('.say');
+      if (saySection) saySection.scrollIntoView({ behavior: 'instant' });
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
@@ -110,7 +111,7 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDropdowns(); });
   window.addEventListener('hashchange', render);
-  burger.addEventListener('click', function () {
+  if (burger && nav) burger.addEventListener('click', function () {
     var open = nav.classList.toggle('is-open');
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
@@ -139,46 +140,6 @@
     });
   });
   updateRaceCount();
-
-  /* ---------- 3c. Main Research: klik/tap pilih unit, klik lagi = reset ---------- */
-  var garage = document.getElementById('garage');
-  var cars = garage.querySelectorAll('.car');
-  var tags = garage.querySelectorAll('.tag');
-  var machines = garage.querySelectorAll('.machine');
-
-  function selectUnit(unit) {
-    cars.forEach(function (c) {
-      var on = c.dataset.unit === unit;
-      c.classList.toggle('is-active', on);
-      c.classList.toggle('is-dim', !on);
-      c.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    tags.forEach(function (t) { t.classList.toggle('is-dim', t.dataset.unit !== unit); });
-    machines.forEach(function (m) { m.hidden = m.dataset.for !== unit; });
-  }
-  function resetUnits() {
-    cars.forEach(function (c) {
-      c.classList.remove('is-active', 'is-dim');
-      c.setAttribute('aria-pressed', 'false');
-    });
-    tags.forEach(function (t) { t.classList.remove('is-dim'); });
-    machines.forEach(function (m) { m.hidden = true; });
-  }
-  function toggleUnit(c) {
-    if (c.classList.contains('is-active')) resetUnits(); else selectUnit(c.dataset.unit);
-  }
-  cars.forEach(function (c) {
-    c.addEventListener('click', function (e) { e.stopPropagation(); toggleUnit(c); });
-    c.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleUnit(c); }
-    });
-  });
-  garage.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', resetUnits); });
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest('.car, .machine')) resetUnits();
-  });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') resetUnits(); });
-  window.addEventListener('hashchange', resetUnits);
 
   /* ---------- 3e. Testimoni: hover (CSS) + klik untuk kunci / buka kunci ---------- */
   var cards = document.querySelectorAll('.say__card');
@@ -353,5 +314,132 @@
   // Kedua artwork selalu ditampilkan berurutan; tidak ada toggle/crossfade.
   // Setiap hotspot dibuat di layer milik gambar yang bersangkutan.
 
-})();
+  /* ---------- Home: tombol panah turun (hero -> Welcome, Welcome -> Main Research) ---------- */
+  (function () {
+    var rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelectorAll('[data-scroll-to]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = document.getElementById(btn.getAttribute('data-scroll-to'));
+        if (target) target.scrollIntoView({ behavior: rm.matches ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
+  })();
 
+  /* ---------- Home: lebarkan teks APATTE62 otomatis (apa pun font-nya) ----------
+     Desktop/tablet: ujung angka "2" berhenti di balik helm driver kiri (tetap terlihat lewat visor).
+     Mobile: teks selebar kolom. */
+  (function () {
+    var section = document.querySelector('.home-opening');
+    var brand = section && section.querySelector('.home-opening__brand');
+    var visual = section && section.querySelector('.home-opening__visual');
+    if (!brand || !visual) return;
+    function fit() {
+      brand.style.setProperty('--brand-x', '1');
+      var r = brand.getBoundingClientRect();
+      if (!r.width) return;                       // tab Home sedang tersembunyi
+      var target;
+      if (window.innerWidth <= 760) {
+        target = brand.parentElement.getBoundingClientRect().width * 0.97;
+      } else {
+        var v = visual.getBoundingClientRect();
+        target = v.left + v.width * 0.17 - r.left;
+      }
+      var k = Math.max(0.5, Math.min(1.5, target / r.width));
+      brand.style.setProperty('--brand-x', k.toFixed(3));
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(section);
+  })();
+
+  /* ---------- Season 2026 Highlights (carousel, scoped) ---------- */
+  (function () {
+    var root = document.getElementById('season-2026');
+    if (!root) return;
+    var stage = root.querySelector('.s26__stage');
+    var cards = [].slice.call(root.querySelectorAll('.s26__card'));
+    var dots = [].slice.call(root.querySelectorAll('.s26__dot'));
+    var prevBtn = root.querySelector('.s26__arrow--prev');
+    var nextBtn = root.querySelector('.s26__arrow--next');
+    var n = cards.length;
+    if (!stage || !n) return;
+    var mobile = window.matchMedia('(max-width:900px)');
+    var active = 0;
+    cards.forEach(function (c, i) { if (c.dataset.slide === '1') active = i; });   // kartu 1 (Shell) di tengah saat dibuka
+
+    function render() {
+      cards.forEach(function (c, i) {
+        var d = (i - active + n) % n;
+        var pos = d === 0 ? 'active' : (d === 1 ? 'next' : (d === n - 1 ? 'prev' : 'hidden'));
+        var isActive = pos === 'active';
+        c.setAttribute('data-pos', pos);
+        if (isActive) { c.setAttribute('aria-current', 'true'); c.removeAttribute('role'); c.removeAttribute('aria-pressed'); c.removeAttribute('tabindex'); }
+        else {
+          c.removeAttribute('aria-current');
+          c.setAttribute('role', 'button');
+          c.setAttribute('aria-pressed', 'false');
+          c.setAttribute('tabindex', (mobile.matches || pos === 'hidden') ? '-1' : '0');
+        }
+        if (mobile.matches && !isActive) c.setAttribute('aria-hidden', 'true'); else c.removeAttribute('aria-hidden');
+      });
+      var slide = cards[active].dataset.slide;
+      dots.forEach(function (dt) {
+        var on = dt.dataset.slide === slide;
+        dt.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (on) dt.setAttribute('aria-current', 'true'); else dt.removeAttribute('aria-current');
+      });
+    }
+    function goTo(i) { active = ((i % n) + n) % n; render(); }
+    function step(k) { goTo(active + k); }
+
+    if (prevBtn) prevBtn.addEventListener('click', function () { step(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { step(1); });
+    dots.forEach(function (dt) {
+      dt.addEventListener('click', function () {
+        cards.forEach(function (c, i) { if (c.dataset.slide === dt.dataset.slide) goTo(i); });
+      });
+    });
+
+    var moved = false;
+    cards.forEach(function (c, i) {
+      c.addEventListener('click', function () {
+        if (moved) return;
+        var pos = c.getAttribute('data-pos');
+        if (pos === 'prev') step(-1); else if (pos === 'next') step(1);
+      });
+      c.addEventListener('keydown', function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && c.getAttribute('data-pos') !== 'active') { e.preventDefault(); goTo(i); }
+      });
+    });
+    root.addEventListener('keydown', function (e) {
+      if (!e.target.closest || !e.target.closest('.s26__stage')) return;
+      if (e.key === 'ArrowLeft') { step(-1); } else if (e.key === 'ArrowRight') { step(1); }
+    });
+
+    /* swipe / drag */
+    var sx = 0, sy = 0, tracking = false;
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.s26__arrow')) return;
+      tracking = true; moved = false; sx = e.clientX; sy = e.clientY;
+    });
+    function endSwipe(e) {
+      if (!tracking) return;
+      tracking = false;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        moved = true;
+        step(dx < 0 ? 1 : -1);
+        setTimeout(function () { moved = false; }, 60);
+      }
+    }
+    stage.addEventListener('pointerup', endSwipe);
+    stage.addEventListener('pointercancel', function () { tracking = false; });
+
+    if (mobile.addEventListener) mobile.addEventListener('change', render);
+    else if (mobile.addListener) mobile.addListener(render);
+    render();
+  })();
+
+})();
