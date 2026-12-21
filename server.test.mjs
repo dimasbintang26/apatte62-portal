@@ -61,11 +61,15 @@ test('only public assets are served and WebP cache revalidation works', async t 
   assert.equal((await fetch(url + '/source-images/car-home-1.png')).status, 404);
   for (const [file, type] of [
     ['garage.css?v=1', 'text/css'], ['garage.js', 'text/javascript'],
-    ['images/marsela-ice-ethanol.webp', 'image/webp'], ['fonts/Display.woff', 'font/woff']
+    ['images/marsela-ice-ethanol.webp', 'image/webp'], ['fonts/Display.woff', 'font/woff'],
+    ['studio/studio.css?v=mist1', 'text/css'], ['studio/studio.js?v=mist1', 'text/javascript'],
+    ['studio/media/car-1-lite.webp', 'image/webp'], ['studio/media/race-4.jpeg', 'image/jpeg'],
+    ['studio/media/font-344.woff', 'font/woff'], ['studio/inter-OFL.txt', 'text/plain']
   ]) {
     const asset = await fetch(url + '/assets/our-car/' + file);
     assert.equal(asset.status, 200);
     assert.equal(asset.headers.get('content-type').split(';')[0], type);
   }
   assert.equal((await fetch(url + '/assets/our-car/index.html')).status, 404);
+  assert.equal((await fetch(url + '/assets/our-car/studio/media/Preview.html')).status, 404);
 });
