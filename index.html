@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261222a">
+<link rel="stylesheet" href="styles.css?v=20261222e">
 <link rel="stylesheet" href="assets/our-car/studio/studio.css?v=mist1">
 </head>
 <body class="is-loading">
@@ -169,8 +169,8 @@
       </div>
 
       <div class="s26__dots" role="group" aria-label="Choose highlight">
-        <button type="button" class="s26__dot" data-slide="1" aria-label="Show highlight 1: Shell Eco-marathon 2026"></button>
         <button type="button" class="s26__dot" data-slide="2" aria-label="Show highlight 2: Kontes Mobil Hemat Energi 2026"></button>
+        <button type="button" class="s26__dot" data-slide="1" aria-label="Show highlight 1: Shell Eco-marathon 2026"></button>
         <button type="button" class="s26__dot" data-slide="3" aria-label="Show highlight 3: PLN ICE 2026"></button>
       </div>
 
@@ -183,6 +183,7 @@
     <div class="wrap">
       <h2 class="h-display h-display--md">What They Say <em>About Us</em></h2>
       <p class="hint">SELECT A PORTRAIT TO READ TESTIMONIAL</p>
+      <div class="say__stage">
       <div class="say__row" id="say">
         <article class="say__card" tabindex="0">
           <img src="assets/quote-1.webp" alt="" loading="lazy" decoding="async">
@@ -200,6 +201,15 @@
           <img src="assets/quote-4.webp" alt="" loading="lazy" decoding="async">
           <div class="say__txt"><p><strong>As a company, we are proud to acknowledge the wealth of knowledge and expertise that the Apatte62 team has gained through their achievements in both national and international events.</strong> With their deep experience in environmentally friendly vehicles, they have taken the lead in this session to present two key topics: recent research developments and the future of battery-electric and hydrogen technologies. Additionally, UT employees have actively participated in the discussions, exploring potential areas where we could collaborate with the Apatte62 team moving forward.</p><cite>Edhie Sarwono, ST. MT.<span>Director General of United Tractor Tbk</span></cite></div>
         </article>
+      </div>
+      <button type="button" class="say__arrow say__arrow--prev" aria-label="Previous testimonial" aria-controls="say"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+      <button type="button" class="say__arrow say__arrow--next" aria-label="Next testimonial" aria-controls="say"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+      </div>
+      <div class="say__dots" role="group" aria-label="Choose testimonial">
+        <button type="button" class="say__dot" data-index="0" aria-label="Show testimonial 1"></button>
+        <button type="button" class="say__dot" data-index="1" aria-label="Show testimonial 2"></button>
+        <button type="button" class="say__dot" data-index="2" aria-label="Show testimonial 3"></button>
+        <button type="button" class="say__dot" data-index="3" aria-label="Show testimonial 4"></button>
       </div>
     </div>
   </div>
@@ -302,6 +312,9 @@
         </div>
       </div>
       <div class="rc-smoke" aria-hidden="true"><i></i><i></i><i></i></div>
+      <button type="button" class="rc-scroll" aria-label="Scroll down to race results">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+      </button>
     </header>
 
     <div class="rc-flow">
@@ -718,7 +731,7 @@
 </footer>
 
 <script src="assets/our-car/studio/studio.js?v=mist1"></script>
-<script src="main.js?v=20261222a"></script>
+<script src="main.js?v=20261222e"></script>
 <script src="oprec.js?v=20261219"></script>
 </body>
 </html>

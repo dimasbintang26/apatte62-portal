@@ -633,15 +633,26 @@ body.is-loading{overflow:hidden}
   .hero{aspect-ratio:auto;height:clamp(300px,50vh,460px)}
 }
 @media (max-width:768px){
+  .say__stage{display:block;position:relative}
   .say__row{display:flex;gap:0;height:auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .say__row::-webkit-scrollbar{display:none}
-  .say__card,.say__card:hover,.say__card.is-locked,.say__card:focus-visible{flex:0 0 100%;display:flex;flex-direction:column;height:auto;scroll-snap-align:start;scroll-snap-stop:always;transition:none}
-  .say__card::after,.say__card:hover::after{display:none}
-  .say__card img,.say__card:hover img,.say__card.is-locked img,.say__card:focus-visible img{position:static;inset:auto;width:100%;height:clamp(300px,100vw,440px);object-fit:cover;object-position:top center;filter:none;transition:none}
-  .say__txt,.say__card:hover .say__txt,.say__card.is-locked .say__txt,.say__card:focus-visible .say__txt{position:static;opacity:1;transition:none;padding:20px 20px 28px;background:linear-gradient(to bottom,#b91c1c,#8f1414)}
-  .say__txt p{font-size:14px;margin-bottom:14px}
-  .say__txt cite{font-size:15px}
-  .say__txt cite span{display:block}
+  .say .say__row .say__card{flex:0 0 100%;box-sizing:border-box;height:clamp(420px,118vw,540px);scroll-snap-align:start;scroll-snap-stop:always;border:1px solid rgba(255,255,255,.16);border-radius:14px;box-shadow:inset 0 0 30px rgba(0,0,0,.35);transition:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .say .say__row .say__card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;filter:none;pointer-events:none}
+  .say .say__row .say__card::after{content:"";display:block;background:linear-gradient(to top,rgba(9,9,11,.5),transparent 35%)}
+  .say .say__row .say__card .say__txt{position:absolute;inset:0;display:flex;flex-direction:column;overflow-y:auto;padding:18px 18px 20px;opacity:0;pointer-events:none;background:linear-gradient(to top,rgba(9,9,11,.97),rgba(69,10,10,.93) 50%,rgba(153,27,27,.8));transition:opacity .3s ease}
+  .say .say__row .say__card .say__txt p{margin:auto 0 0;font-size:13px;line-height:1.55;transform:translateY(12px);transition:transform .35s ease}
+  .say .say__txt cite{margin-top:12px;font-size:15px}
+  .say .say__txt cite span{display:block}
+  .say .say__row .say__card:is(.is-locked,.is-revealed) .say__txt{opacity:1;pointer-events:auto}
+  .say .say__row .say__card:is(.is-locked,.is-revealed) .say__txt p{transform:none}
+  .say__arrow{position:absolute;top:50%;z-index:5;width:42px;height:42px;margin-top:-21px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(9,9,11,.72);color:#fff;cursor:pointer}
+  .say__arrow--prev{left:6px}
+  .say__arrow--next{right:6px}
+  .say .say__row .say__card:is(.is-locked,.is-revealed) .say__txt{padding-inline:54px}
+  .say__dots{display:flex;justify-content:center;gap:4px;margin-top:8px}
+  .say__dot{width:32px;height:24px;padding:0;border:0;background:none;cursor:pointer}
+  .say__dot::before{content:"";display:block;width:8px;height:8px;margin:auto;border-radius:99px;background:rgba(255,255,255,.35);transition:width .25s,background .25s}
+  .say__dot[aria-current="true"]::before{width:24px;background:#dc2626}
 }
 
 
@@ -1038,3 +1049,57 @@ body.is-loading{overflow:hidden}
     flex:0 0 auto;width:min(34%,460px);min-width:300px;margin-left:auto!important;padding:24px 0!important;
   }
 }
+
+/* ================= Revisi 20261222d ================= */
+
+/* Home opening (HP): ritme vertikal & visual */
+@media (max-width:760px){
+  #panel-home .home-opening{overflow-x:hidden;padding-top:clamp(44px,11vw,72px)}
+  #panel-home .home-opening__eyebrow{line-height:1.05}
+  #panel-home .home-opening__brand{margin-top:14px;line-height:.95}
+  #panel-home .home-opening__headline{margin-top:22px;line-height:1.08}
+  #panel-home .home-opening__description{margin-top:20px;line-height:1.75}
+  #panel-home .home-opening__visual{width:min(94%,520px);flex:none;margin:28px auto 88px}
+  #panel-home .home-opening__drivers{
+    -webkit-mask-image:linear-gradient(180deg,#000 52%,rgba(0,0,0,.5) 76%,transparent 96%);
+            mask-image:linear-gradient(180deg,#000 52%,rgba(0,0,0,.5) 76%,transparent 96%)}
+  #panel-home .home-opening__smoke{height:24%}
+  #panel-home .home-opening__scroll{z-index:5}
+}
+
+/* Season 2026: jarak desktop & performa HP */
+@media (min-width:901px){.s26__stage{margin-top:clamp(18px,2.2vw,28px)}}
+.s26__card{transform:translate3d(calc(-50% + var(--dx) * 100%),-50%,0) scale(var(--sc))}
+@media (max-width:900px){
+  .s26__card{transition:transform .45s cubic-bezier(.22,.8,.24,1),opacity .35s ease;will-change:transform;backface-visibility:hidden;box-shadow:none}
+  .s26__card[data-pos]{filter:none}
+  .s26__card[data-pos="active"]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+  .s26__card img{transition:none}
+  .s26__loc{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(10,6,7,.86)}
+}
+@media (prefers-reduced-motion:reduce){.s26__card{transition:none}}
+
+/* Competition hero */
+.rc-hero{display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(540px,47.5vw,760px);padding:120px 0 128px}
+.rc-hero .rc-hero__in{width:100%}
+.rc-hero .rc-hero__img{object-fit:cover;object-position:50% 35%}
+.rc .rc-hero h2.rc-title{font-size:clamp(40px,6.6vw,90px)}
+.rc .rc-hero p.rc-lead{margin-top:18px;max-width:52ch;font:400 clamp(15px,1.3vw,18px)/1.45 var(--f-body);letter-spacing:0}
+.rc-hero .rc-stats{max-width:840px;padding:16px 0;background:rgba(12,8,10,.5);border:1px solid rgba(255,90,90,.24);border-radius:12px}
+.rc-scroll{position:absolute;left:50%;bottom:44px;z-index:2;width:44px;height:44px;margin-left:-22px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(5,7,10,.55);color:#fff;cursor:pointer;transition:border-color .2s,background .2s}
+.rc-scroll svg{width:21px;height:21px;animation:xi-nudge 2.2s ease-in-out infinite}
+.rc-scroll:hover,.rc-scroll:focus-visible{border-color:#ff1e1e;background:rgba(255,30,30,.2)}
+.rc-flow{scroll-margin-top:64px}
+@media (max-width:680px){
+  .rc-hero{min-height:max(640px,165vw);padding:150px 0 100px}
+  .rc-hero::before{background:linear-gradient(180deg,rgba(5,7,10,.72) 0%,rgba(5,7,10,.18) 24%,rgba(5,7,10,.45) 42%,rgba(5,7,10,.86) 68%,#05070a 100%)}
+  .rc-hero .rc-stats{gap:12px;padding:14px 8px;margin-top:20px;background:rgba(8,8,12,.72)}
+  .rc-hero .rc-stat+.rc-stat{padding-top:12px}
+  .rc-scroll{bottom:28px}
+}
+@media (prefers-reduced-motion:reduce){.rc-scroll svg{animation:none}}
+/* Testimoni: kontrol hanya untuk HP */
+.say__stage{display:contents}
+@media (min-width:769px){.say__arrow,.say__dots{display:none}}
+@media (max-width:768px){.say__stage{display:block}}
+@media (prefers-reduced-motion:reduce){.say .say__row .say__card .say__txt,.say .say__row .say__card .say__txt p,.say__dot::before{transition:none}}

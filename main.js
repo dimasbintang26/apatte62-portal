@@ -154,39 +154,97 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleLock(c); }
     });
   });
-  /* ---------- 3f. Testimoni mobile: auto-scroll ke samping, pause saat disentuh, lanjut setelah idle ---------- */
+  /* ---------- 3f. Testimoni mobile: panah, dot, tap/hold, auto-slide ---------- */
   (function () {
     var row = document.getElementById('say');
     if (!row) return;
+    var sec = row.closest('.say');
+    var items = [].slice.call(row.querySelectorAll('.say__card'));
+    var dots = [].slice.call(sec.querySelectorAll('.say__dot'));
     var mq = window.matchMedia('(max-width:768px)');
     var reduce = window.matchMedia('(prefers-reduced-motion:reduce)');
-    var INTERVAL = 4500, IDLE = 5000;
-    var timer = null, idleT = null;
+    var INTERVAL = 2800, IDLE = 2500, HOLD = 350;
+    var timer = null, idleT = null, holdT = null;
+    var holding = false, held = false, current = 0, x = 0, y = 0;
 
-    function step() {
-      var w = row.clientWidth, n = row.children.length;
-      if (!w || !n) return;                       // panel home sedang tersembunyi
-      var i = Math.round(row.scrollLeft / w);
-      row.scrollTo({ left: ((i + 1) % n) * w, behavior: 'smooth' });
+    function index() {
+      var w = row.clientWidth;
+      return w ? Math.round(row.scrollLeft / w) : current;
+    }
+    function close() {
+      items.forEach(function (c) { c.classList.remove('is-locked', 'is-revealed'); });
+    }
+    function mark(i) {
+      dots.forEach(function (d, k) {
+        if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+    }
+    function sync() {
+      var i = index();
+      if (i === current) return;
+      current = i;
+      if (mq.matches) close();
+      mark(i);
+    }
+    function go(i) {
+      var n = items.length;
+      close();
+      row.scrollTo({ left: ((i + n) % n) * row.clientWidth, behavior: reduce.matches ? 'auto' : 'smooth' });
     }
     function stop() { clearInterval(timer); timer = null; }
     function start() {
       stop();
-      if (!mq.matches || reduce.matches) return;
-      timer = setInterval(step, INTERVAL);
+      if (holding || !mq.matches || reduce.matches) return;
+      timer = setInterval(function () {
+        if (row.clientWidth) go(index() + 1);       // lewati bila panel tersembunyi
+      }, INTERVAL);
     }
     function pause() { stop(); clearTimeout(idleT); }
     function resumeLater() { clearTimeout(idleT); idleT = setTimeout(start, IDLE); }
+    function manual(i) { pause(); go(i); resumeLater(); }
+    function down() { holding = true; pause(); }
+    function up() { holding = false; clearTimeout(holdT); resumeLater(); }
 
-    ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(function (ev) {
-      row.addEventListener(ev, pause, { passive: true });
+    sec.querySelector('.say__arrow--prev').addEventListener('click', function () { manual(index() - 1); });
+    sec.querySelector('.say__arrow--next').addEventListener('click', function () { manual(index() + 1); });
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { manual(k); }); });
+
+    row.addEventListener('touchstart', function (e) {
+      down();
+      held = false;
+      x = e.touches[0].clientX; y = e.touches[0].clientY;
+      var card = e.target.closest('.say__card');
+      clearTimeout(holdT);
+      if (!mq.matches || !card || card.classList.contains('is-locked')) return;
+      holdT = setTimeout(function () {
+        held = true;
+        close();
+        card.classList.add('is-locked');
+      }, HOLD);
+    }, { passive: true });
+    row.addEventListener('touchmove', function (e) {
+      if (Math.abs(e.touches[0].clientX - x) > 10 || Math.abs(e.touches[0].clientY - y) > 10) clearTimeout(holdT);
+    }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (ev) { row.addEventListener(ev, up, { passive: true }); });
+    // mouse / pen; sentuhan sudah ditangani event touch di atas
+    row.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'touch') down(); });
+    ['pointerup', 'pointercancel'].forEach(function (ev) {
+      row.addEventListener(ev, function (e) { if (e.pointerType !== 'touch') up(); });
     });
-    ['touchend', 'pointerup', 'pointercancel', 'touchcancel'].forEach(function (ev) {
-      row.addEventListener(ev, resumeLater, { passive: true });
+    // setelah hold, klik susulan tidak boleh langsung menutup teks
+    row.addEventListener('click', function (e) {
+      if (held) { held = false; e.stopPropagation(); }
+    }, true);
+    row.addEventListener('contextmenu', function (e) { if (mq.matches) e.preventDefault(); });
+    ['wheel', 'keydown'].forEach(function (ev) {
+      row.addEventListener(ev, function () { pause(); resumeLater(); }, { passive: true });
     });
-    // scroll manual / momentum swipe saat auto-scroll mati -> jadwalkan lanjut setelah idle
-    row.addEventListener('scroll', function () { if (!timer) resumeLater(); }, { passive: true });
-    if (mq.addEventListener) mq.addEventListener('change', function () { pause(); start(); });
+    row.addEventListener('scroll', function () {
+      sync();
+      if (!timer && !holding) resumeLater();
+    }, { passive: true });
+    if (mq.addEventListener) mq.addEventListener('change', function () { pause(); close(); start(); });
+    mark(0);
     start();
   })();
 })();
@@ -215,6 +273,18 @@
     });
   }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
   cards.forEach(function (el) { io.observe(el); });
+})();
+
+/* ---------- Competition: panah scroll ke Race Results ---------- */
+(function () {
+  'use strict';
+  var btn = document.querySelector('.rc-scroll');
+  var flow = document.querySelector('.rc-flow');
+  if (!btn || !flow) return;
+  btn.addEventListener('click', function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    flow.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
 })();
 
 /* ---------- Partner: responsive percentage hotspots ---------- */
