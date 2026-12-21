@@ -1,6 +1,8 @@
 function createOurCar(root) {
   'use strict';
 
+  // Keep the garage usable when a host does not serve the optional gallery assets.
+  const moments = typeof createRaceGallery === 'function' ? createRaceGallery(root, finishTravel) : null;
   const photos = [
     'assets/our-car/images/marsela-ev.webp',
     'assets/our-car/images/gesits-g1.webp',
@@ -411,6 +413,7 @@ function createOurCar(root) {
       nextPage = Math.round(p) % 3;
     if (current !== active) {
       current = active;
+      moments?.vehicle(fleet[active].id);
       counter.textContent = String(current + 1).padStart(2, '0');
       slides.forEach(({ btn, el }, i) => {
         btn.setAttribute('aria-pressed', i === active);
@@ -421,7 +424,9 @@ function createOurCar(root) {
       page = nextPage;
       main.dataset.page = page;
       tabs.forEach((b, i) => b.setAttribute('aria-pressed', i === page));
-      go.innerHTML = ['Specifications', 'Achievements', 'Overview'][page] + arrow;
+      go.classList.remove('mo-cue');
+      go.innerHTML = ['Specifications', 'Achievements', moments ? 'Race Moments' : 'Overview'][page] + arrow;
+      if (page === 2) moments?.cue();
     }
     const phone = small.matches,
       poses = phone ? mobile : desktop,
@@ -485,7 +490,21 @@ function createOurCar(root) {
     cancelAnimationFrame(axis.frame);
     axis.frame = 0;
   }
-  function travel(axis, n) {
+  function finishTravel() {
+    if (drag && main.hasPointerCapture(drag.id)) main.releasePointerCapture(drag.id);
+    drag = null;
+    for (const axis of [horizontal, vertical]) {
+      pause(axis);
+      axis.pos = axis.target;
+    }
+    render();
+  }
+  function travel(axis, n, directTab = false) {
+    if (moments?.visible) return;
+    if (moments && !directTab && axis === vertical && wrap(axis.target, 3) === 2 && n > axis.target) {
+      if (axis.frame) return;
+      if (page === 2) return moments.open();
+    }
     pause(axis);
     axis.target = n;
     const origin = axis.pos,
@@ -531,6 +550,12 @@ function createOurCar(root) {
       drag.origin = drag.axis.pos;
       drag.span =
         drag.axis === vertical ? main.clientHeight * 0.55 : main.clientWidth * (small.matches ? 0.78 : 0.63);
+    }
+    // Keep the photo cue anchored until the upward gesture is committed.
+    if (moments && drag.axis === vertical && wrap(vertical.target, 3) === 2 && dy < 0) {
+      vertical.pos = vertical.target;
+      render();
+      return;
     }
     const a = drag.axis,
       delta = a === vertical ? dy : dx;
@@ -582,7 +607,7 @@ function createOurCar(root) {
     }
   }
   function onKey(e) {
-    if (!root.classList.contains('at-top') || e.altKey || e.ctrlKey || e.metaKey || drag) return;
+    if (moments?.visible || !root.classList.contains('at-top') || e.altKey || e.ctrlKey || e.metaKey || drag) return;
     const horizontalKey = ['ArrowLeft', 'ArrowRight'].includes(e.key);
     if (!horizontalKey && !['ArrowUp', 'ArrowDown', 'PageDown', 'PageUp'].includes(e.key)) return;
     e.preventDefault();
@@ -599,16 +624,12 @@ function createOurCar(root) {
   const observer = new ResizeObserver(render);
   return function setActive(active) {
     if (!active) {
+      moments?.reset();
       if (!controller) return;
       controller.abort();
       controller = null;
       observer.disconnect();
-      if (drag && main.hasPointerCapture(drag.id)) main.releasePointerCapture(drag.id);
-      drag = null;
-      for (const axis of [horizontal, vertical]) {
-        pause(axis);
-        axis.pos = axis.target;
-      }
+      finishTravel();
       return;
     }
     root.focus({ preventScroll: true });
@@ -618,7 +639,7 @@ function createOurCar(root) {
     const { signal } = controller;
     lastWheel = -Infinity;
     tabs.forEach((b, i) =>
-      b.addEventListener('click', () => travel(vertical, vertical.target + offset(i - vertical.target, 3)), {
+      b.addEventListener('click', () => travel(vertical, vertical.target + offset(i - vertical.target, 3), true), {
         signal,
       })
     );
